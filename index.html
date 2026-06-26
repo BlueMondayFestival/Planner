@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMF 2027 — Content Planner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#F0EBE0;color:#1F2937;min-height:100vh}
+  
+  /* HEADER */
+  .header{background:#1E40AF;color:white;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .header-left h1{font-size:18px;font-weight:700;letter-spacing:-0.3px}
+  .header-left p{font-size:12px;opacity:0.75;margin-top:2px}
+  .header-right{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:500}
+
+  /* FILTERS */
+  .filters{background:white;border-bottom:1px solid #E5E7EB;padding:12px 32px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+  .filter-label{font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;margin-right:4px}
+  .filter-btn{padding:5px 14px;border-radius:100px;border:1.5px solid #E5E7EB;background:white;color:#374151;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.15s;font-family:inherit}
+  .filter-btn:hover{border-color:#1E40AF;color:#1E40AF}
+  .filter-btn.active{background:#1E40AF;border-color:#1E40AF;color:white}
+  .filter-sep{width:1px;height:20px;background:#E5E7EB;margin:0 4px}
+  .search-box{padding:5px 12px;border-radius:8px;border:1.5px solid #E5E7EB;font-size:12px;font-family:inherit;outline:none;min-width:160px}
+  .search-box:focus{border-color:#1E40AF}
+
+  /* TABS */
+  .tabs{display:flex;gap:0;background:white;border-bottom:2px solid #E5E7EB;padding:0 32px}
+  .tab{padding:12px 20px;font-size:13px;font-weight:500;color:#6B7280;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.15s;white-space:nowrap}
+  .tab:hover{color:#1E40AF}
+  .tab.active{color:#1E40AF;border-bottom-color:#1E40AF;font-weight:600}
+
+  /* CONTENT */
+  .content{padding:24px 32px;max-width:1800px}
+
+  /* TABLE */
+  .table-wrap{background:white;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06);margin-bottom:24px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  thead tr{background:#1F2937}
+  th{padding:10px 12px;text-align:left;color:white;font-size:10px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;white-space:nowrap}
+  tbody tr{border-bottom:1px solid #F3F4F6;transition:background 0.1s}
+  tbody tr:hover{background:#F9FAFB}
+  tbody tr:last-child{border-bottom:none}
+  tbody tr.even{background:#FAFAF9}
+  tbody tr.test-row{background:#FEF3C7!important;font-weight:600}
+  td{padding:10px 12px;vertical-align:top;line-height:1.5}
+  td.pre{white-space:pre-wrap;max-width:300px}
+  td.narrow{white-space:nowrap}
+  
+  /* STATUS BADGES */
+  .status{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;white-space:nowrap}
+  .s-pub{background:#DCFCE7;color:#166534}
+  .s-sch{background:#DBEAFE;color:#1E40AF}
+  .s-prog{background:#FEF3C7;color:#92400E}
+  .s-need{background:#FEE2D5;color:#991B1B}
+  .s-idea{background:#F3F4F6;color:#6B7280}
+
+  /* CANAL */
+  .canal{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:500}
+  .c-social{background:#DBEAFE;color:#1E40AF}
+  .c-email{background:#F3E8FF;color:#6B21A8}
+  .c-both{background:#FEF3C7;color:#92400E}
+
+  /* FORMS BADGE */
+  .forms-yes{display:inline-block;padding:2px 8px;border-radius:100px;background:#DCFCE7;color:#166534;font-size:11px;font-weight:600}
+
+  /* PHASE HEADERS */
+  .phase-header{background:#F0EBE0;padding:8px 12px;font-size:11px;font-weight:700;color:#1E40AF;text-transform:uppercase;letter-spacing:0.8px;border-bottom:1px solid #E5E7EB}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+  .stat{background:white;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+  .stat-num{font-size:28px;font-weight:700;color:#1E40AF}
+  .stat-label{font-size:12px;color:#6B7280;margin-top:2px}
+
+  /* PASSES TABLE */
+  .passes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+  .pass-card{background:white;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+  .pass-type{font-size:14px;font-weight:700;color:#1F2937;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #F0EBE0}
+  .pass-tier{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F3F4F6}
+  .pass-tier:last-child{border-bottom:none}
+  .tier-name{font-size:12px;font-weight:500;color:#374151}
+  .tier-dates{font-size:11px;color:#6B7280;margin-top:2px}
+  .tier-price{font-size:16px;font-weight:700;color:#1E40AF}
+
+  /* TRANSPARENCY NOTE */
+  .transparency{background:#FEF3C7;border:1px solid #FCD34D;border-radius:10px;padding:16px;margin-bottom:24px;font-size:13px;color:#92400E}
+  .transparency strong{display:block;margin-bottom:4px}
+
+  /* EMPTY STATE */
+  .empty{text-align:center;padding:48px;color:#6B7280}
+  .empty-icon{font-size:40px;margin-bottom:12px}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .content{padding:16px}
+    .filters{padding:12px 16px}
+    .tabs{padding:0 16px;overflow-x:auto}
+    .header{padding:16px}
+  }
+
+  /* LAST UPDATED */
+  .last-updated{font-size:11px;color:#9CA3AF;text-align:right;padding:8px 32px 16px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>💙 Blue Monday Festival 2027 — Content Planner</h1>
+    <p>Instagram · Facebook · Email Brevo · Jun 2026 → Jan 2027</p>
+  </div>
+  <div class="header-right">
+    <span class="badge" id="total-badge">27 publicações</span>
+    <span class="badge" id="pub-badge">2 publicadas</span>
+    <span class="badge" id="sch-badge">6 agendadas</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('calendar')">📅 Master Calendar</div>
+  <div class="tab" onclick="showTab('email')">🟣 Email Plan</div>
+  <div class="tab" onclick="showTab('passes')">🎟 Passes & Preços</div>
+  <div class="tab" onclick="showTab('stories')">💬 Stories Interactivas</div>
+</div>
+
+<div class="filters" id="calendar-filters">
+  <span class="filter-label">Fase:</span>
+  <button class="filter-btn active" onclick="filterPhase('all',this)">Todas</button>
+  <button class="filter-btn" onclick="filterPhase('Phase 0',this)">Phase 0</button>
+  <button class="filter-btn" onclick="filterPhase('Phase 1',this)">Phase 1</button>
+  <button class="filter-btn" onclick="filterPhase('Phase 2',this)">Phase 2</button>
+  <button class="filter-btn" onclick="filterPhase('Phase 3',this)">Phase 3</button>
+  <button class="filter-btn" onclick="filterPhase('Phase 4',this)">Phase 4</button>
+  <div class="filter-sep"></div>
+  <span class="filter-label">Status:</span>
+  <button class="filter-btn active" onclick="filterStatus('all',this)">Todos</button>
+  <button class="filter-btn" onclick="filterStatus('Publicado',this)">✅ Publicado</button>
+  <button class="filter-btn" onclick="filterStatus('Agendado',this)">⏳ Agendado</button>
+  <button class="filter-btn" onclick="filterStatus('Precisa',this)">❌ Precisa</button>
+  <div class="filter-sep"></div>
+  <input class="search-box" type="text" placeholder="🔍 Pesquisar..." oninput="filterSearch(this.value)">
+</div>
+
+<div class="content">
+
+<!-- STATS -->
+<div class="stats" id="stats-bar">
+  <div class="stat"><div class="stat-num" id="s-total">27</div><div class="stat-label">Total publicações</div></div>
+  <div class="stat"><div class="stat-num" style="color:#166534" id="s-pub">2</div><div class="stat-label">✅ Publicadas</div></div>
+  <div class="stat"><div class="stat-num" style="color:#1E40AF" id="s-sch">6</div><div class="stat-label">⏳ Agendadas</div></div>
+  <div class="stat"><div class="stat-num" style="color:#991B1B" id="s-need">19</div><div class="stat-label">❌ Precisa conteúdo</div></div>
+  <div class="stat"><div class="stat-num" style="color:#6B21A8" id="s-emails">12</div><div class="stat-label">🟣 Emails planeados</div></div>
+</div>
+
+<!-- CALENDAR TAB -->
+<div id="tab-calendar">
+<div class="table-wrap">
+<table id="main-table">
+<thead>
+<tr>
+  <th>#</th><th>DATA</th><th>FASE</th><th>CANAL</th><th>TIPO</th><th>FORMATO</th>
+  <th>HOOK / TÍTULO</th><th>COPY / CORPO</th><th>CTA</th>
+  <th>IMAGEM</th><th>FOTÓGRAFO</th><th>FORMS?</th>
+  <th>SUBJECT EMAIL</th><th>SEGMENTO</th><th>STATUS</th><th>NOTAS</th>
+</tr>
+</thead>
+<tbody id="table-body">
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- EMAIL TAB -->
+<div id="tab-email" style="display:none">
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>#</th><th>DATA</th><th>SUBJECT LINE</th><th>OBJECTIVO</th><th>CORPO DO EMAIL</th><th>CTA</th><th>SEGMENTO</th><th>STATUS</th></tr>
+</thead>
+<tbody id="email-body">
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- PASSES TAB -->
+<div id="tab-passes" style="display:none">
+<div class="transparency">
+  <strong>⚠️ Princípio de transparência</strong>
+  Resposta directa às críticas do ano passado: comunicar SEMPRE as datas de abertura e fecho de cada tier com antecedência. Nunca comunicar quantidades. Quando um tier fechar, confirmar publicamente. Preços visíveis e claros desde o Email #5.
+</div>
+<div class="passes-grid" id="passes-content"></div>
+</div>
+
+<!-- STORIES TAB -->
+<div id="tab-stories" style="display:none">
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>DATA / HORA</th><th>FOTO(S)</th><th>STICKER</th><th>TEXTO DO STICKER</th><th>OPÇÕES / RESPOSTA</th><th>LINK FORMS</th><th>STATUS</th></tr>
+</thead>
+<tbody id="stories-body">
+</tbody>
+</table>
+</div>
+<div style="background:#DBEAFE;border-radius:10px;padding:14px;font-size:12px;color:#1E40AF;margin-top:12px">
+  <strong>🔗 Link do Forms:</strong> <a href="https://docs.google.com/forms/d/e/1FAIpQLSdS5RuEDb0fGLYW5Xzb-3g3ANZf8blHlNfeAY3OEivHauEx-Q/viewform" target="_blank" style="color:#1E40AF">https://docs.google.com/forms/d/e/1FAIpQLSdS5RuEDb0fGLYW5Xzb-3g3ANZf8blHlNfeAY3OEivHauEx-Q/viewform</a>
+</div>
+</div>
+
+<div class="last-updated" id="last-updated">Última actualização: 26 Jun 2026</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+const FORMS = 'https://docs.google.com/forms/d/e/1FAIpQLSdS5RuEDb0fGLYW5Xzb-3g3ANZf8blHlNfeAY3OEivHauEx-Q/viewform';
+
+const posts = [
+  {n:1,date:'17 Jun 2026',phase:'Phase 0 — Comeback',canal:'social',tipo:'Save the Date Reel',fmt:'REEL',hook:"We're back. And so is January. 💙",copy:"We're back. And so is January. 💙\n\nBlue Monday Festival 2027\n14–17 January · Porto\n\nNew venue. Two floors. Live blues. Late nights.\nThe winter festival that doesn't feel like winter.\n\nEarly access list → link in bio",cta:'Link in bio → forms',img:'SAVE THE DATE.mp4',photo:'—',forms:false,subject:'',segment:'',status:'pub',notes:'2 reels publicados (errado + correcto)'},
+  {n:2,date:'20 Jun 2026',phase:'Phase 0 — Comeback',canal:'social',tipo:'#BMFMemories',fmt:'STORY',hook:'This is what Blue Monday feels like.',copy:'Some rooms just have a different energy.\nThis is what Blue Monday feels like.\nJan 14–17 2027 · Porto\n📸 @nuriaaguade',cta:'LINK sticker: Get early access →',img:'0046.jpg',photo:'@nuriaaguade',forms:true,subject:'',segment:'',status:'pub',notes:'1ª story série memories'},
+  {n:3,date:'25 Jun 2026',phase:'Phase 0 — Comeback',canal:'social',tipo:'Story Interactiva — Poll',fmt:'STORY',hook:'Two floors or one?',copy:'[POLL sticker]\nTwo floors or one?\nOp1: Two floors — Blues + Lindy separate\nOp2: One floor — keep everyone together',cta:'LINK sticker',img:'0040.jpg — mascote crowd',photo:'@nuriaaguade',forms:true,subject:'',segment:'',status:'sch',notes:'20h00 · Adicionar POLL + LINK sticker'},
+  {n:4,date:'25 Jun 2026',phase:'Phase 0 — Comeback',canal:'social',tipo:'Poll manual (Miguel)',fmt:'STORY',hook:'Are you a Lindy Hop or Blues dancer?',copy:'Quiz 4 opções publicado manualmente',cta:'—',img:'0040.jpg',photo:'—',forms:false,subject:'',segment:'',status:'pub',notes:'Publicado manualmente por Miguel'},
+  {n:5,date:'26 Jun 2026',phase:'Phase 0 — Comeback',canal:'social',tipo:'Follow-up Blues vs Lindy',fmt:'STORY x8',hook:"You voted. Here's what you said 👇",copy:'S1: Resultados poll (0040)\nS2: 💙 Blues. Close. Slow. Deep. (0037)\nS3: The floor where time stops. (0036)\nS4: This is Floor 2. (0044) + LINK\nS5: 🌀 Lindy Hop. Big. Fast. Together. (0045)\nS6: The floor where you cannot stand still. (0041)\nS7: Live music. Every night. (0039 B&W trumpet)\nS8: That\'s why we have two floors. 💙 (0049)',cta:'LINK sticker slides 4 e 8',img:'8 fotos Núria (sem repetições)',photo:'@nuriaaguade',forms:true,subject:'',segment:'',status:'sch',notes:'20h00 · 8 stories sequenciais. Fotos: 0040,0037,0036,0044,0045,0041,0039,0049'},
+  {n:6,date:'30 Jun 2026',phase:'Phase 0 — Comeback',canal:'social',tipo:'Story Interactiva — Poll',fmt:'STORY',hook:'Your BMF style?',copy:'[POLL sticker]\nYour BMF style?\nOp1: 💙 Blues floor till 4am\nOp2: 🌀 Lindy Hop floor all night',cta:'LINK sticker',img:'0028.jpg — couple dancing',photo:'@nuriaaguade',forms:true,subject:'',segment:'',status:'sch',notes:'20h00 — foto diferente das anteriores'},
+  {n:7,date:'02 Jul 2026',phase:'Phase 0 — Comeback',canal:'social',tipo:'Story Interactiva — Question',fmt:'STORY x2',hook:'Which band should come back?',copy:'S1 (0032 B&W band on stage): If we could bring back one band — which one? [QUESTION] + LINK\nS2 (0033 crowd clapping): [visual — sem texto]',cta:'LINK sticker slide 1',img:'0032 + 0033',photo:'@nuriaaguade',forms:true,subject:'',segment:'',status:'sch',notes:'20h00 — fotos novas'},
+  {n:8,date:'07 Jul 2026',phase:'Phase 0 — Comeback',canal:'social',tipo:'Story Interactiva — Quiz',fmt:'STORY x2',hook:'How many countries at BMF 2025?',copy:'S1 (0017 wide crowd shot): How many countries represented at BMF 2025?\nA:8 · B:14 · C:20✅ · D:27 [QUIZ] + LINK\nS2 (0030 dancefloor full): [visual final]',cta:'LINK sticker slide 1',img:'0017 + 0030',photo:'@nuriaaguade',forms:true,subject:'',segment:'',status:'sch',notes:'20h00 · Resposta correcta: C (20 países) · Fotos novas'},
+  {n:9,date:'08 Jul 2026',phase:'Phase 0 — Comeback',canal:'both',tipo:'The Honest Post + Email #1',fmt:'REEL + EMAIL',hook:'We owe you an honest conversation.',copy:'SOCIAL: We owe you an honest conversation.\nIn 2026 we cancelled. Not because we wanted to. Because we couldn\'t find a venue that could hold what Blue Monday is.\nThen we found it.\nJan 14–17, 2027. New venue. Two floors. Porto.\nWe\'re not back to be okay. We\'re back to be better. 💙\n\nEMAIL: Mesmo tom. Conta a história. CTA forms.',cta:"Drop your city 👇",img:'Footage 2024/2025',photo:'—',forms:false,subject:"We're back. Blue Monday Festival 2027. 💙",segment:'Lista 700 contactos',status:'need',notes:'⚠ Reel requer footage. Email simultâneo Brevo.'},
+  {n:10,date:'11 Jul 2026',phase:'Phase 1 — Hype',canal:'social',tipo:'#BMFMemories Story',fmt:'STORY',hook:"Close your eyes. You're already there.",copy:"Close your eyes. You're already there.\nThis is what Blue Monday feels like.\nJan 14–17 2027 · Porto\n📸 @nuriaaguade",cta:'LINK sticker',img:'0020.jpg — couple in embrace',photo:'@nuriaaguade',forms:true,subject:'',segment:'',status:'need',notes:'Foto nova'},
+  {n:11,date:'15 Jul 2026',phase:'Phase 1 — Hype',canal:'both',tipo:'Venue Tease + Email #2',fmt:'REEL + EMAIL',hook:"We walked in and didn't say a word for 30 seconds.",copy:"SOCIAL: We walked in and didn't say a word for 30 seconds.\nHigh ceilings. Two independent floors. Acoustics that make live blues feel like it's inside your chest. Right in the center of Porto. Jan 14–17, 2027.\n\nEMAIL: Venue reveal. Fotos/vídeo do espaço. CTA forms.",cta:"Tag the person you're coming with 👇",img:'Walkthrough vídeo venue',photo:'—',forms:false,subject:'We found the venue. Come see it.',segment:'Lista 700 + leads forms',status:'need',notes:'⚠ REQUER gravação do venue. Telemóvel OK.'},
+  {n:12,date:'18 Jul 2026',phase:'Phase 1 — Hype',canal:'social',tipo:'#BMFMemories Story',fmt:'STORY',hook:'The band played one more song.',copy:'The band played one more song.\nAnd then one more.\nAnd then one more.\nThis is what Blue Monday feels like.\nJan 14–17 2027 · Porto · 📸 @nuriaaguade',cta:'LINK sticker',img:'0035.jpg — band performance',photo:'@nuriaaguade',forms:true,subject:'',segment:'',status:'need',notes:'Foto nova — banda em acção'},
+  {n:13,date:'22 Jul 2026',phase:'Phase 1 — Hype',canal:'social',tipo:"Why This Exists",fmt:'REEL',hook:"Nobody comes to Blue Monday just to dance.",copy:"Nobody comes to Blue Monday just to dance.\nThey come because for 4 days, everyone speaks the same language.\nThat's Blue Monday. It's not a festival. It's a reset.\nJan 14–17, 2027 · Porto\n💙 Drop your edition in comments\n(first time? just say 'first time')",cta:"Drop your edition 👇",img:'Footage íntima arquivo',photo:'—',forms:false,subject:'',segment:'',status:'need',notes:'Slow cuts, música emocional. Engagement.'},
+  {n:14,date:'25 Jul 2026',phase:'Phase 1 — Hype',canal:'social',tipo:'#BMFMemories Story',fmt:'STORY',hook:'Four days. Twenty countries. One dancefloor.',copy:'Four days. Twenty countries. One dancefloor.\nThis is what Blue Monday feels like.\nJan 14–17 2027 · Porto · 📸 @nuriaaguade',cta:'LINK sticker',img:'0034.jpg — wide crowd energy',photo:'@nuriaaguade',forms:true,subject:'',segment:'',status:'need',notes:'Foto nova — energia multidão'},
+  {n:15,date:'29 Jul 2026',phase:'Phase 1 — Hype',canal:'both',tipo:'Community Voices + Email #3',fmt:'CAROUSEL + EMAIL',hook:'We asked people what BMF meant to them.',copy:"SOCIAL: We asked people what Blue Monday meant to them.\nWe weren't ready for the answers.\n[Slides com quotes reais]\nJan 14–17 · Porto · Link in bio\n\nEMAIL: Community voices. Quotes. Teaser lineup. CTA forms.",cta:'Your story could be next — DM us',img:'Cards azul/creme (Canva)',photo:'—',forms:false,subject:"People keep asking us what BMF is. Here's the honest answer.",segment:'Lista 700 + leads',status:'need',notes:'⚠ Precisas de 5-6 quotes reais. DM comunidade.'},
+  {n:16,date:'05 Ago 2026',phase:'Phase 2 — Lineup',canal:'both',tipo:'1º Artista + Email #4',fmt:'POST + EMAIL',hook:'The first name for BMF 2027.',copy:'SOCIAL: The first name for BMF 2027.\n[Nome] · [Uma frase]\nJan 14–17 · Porto · More names coming.\n\nEMAIL: First artist announcement. Bio curta. Foto. CTA forms.',cta:'Who do you want to see next? 👇',img:'Card azul/laranja BMF (Canva)',photo:'—',forms:false,subject:'First name announced. BMF 2027 lineup starts here.',segment:'Lista 700 + leads',status:'need',notes:'⚠ Precisa nome confirmado. SEM roxo.'},
+  {n:17,date:'19 Ago 2026',phase:'Phase 2 — Lineup',canal:'social',tipo:'2º Artista',fmt:'POST',hook:'Name #2 for BMF 2027.',copy:'[Template igual ao 1º artista]\n[Nome] · [Uma frase]\nJan 14–17 · Porto',cta:"Guess who's next? 👇",img:'Card azul/laranja BMF (Canva)',photo:'—',forms:false,subject:'',segment:'',status:'need',notes:'—'},
+  {n:18,date:'01 Set 2026',phase:'Phase 3 — Tickets',canal:'both',tipo:'Lineup completo + Email #5',fmt:'REEL + EMAIL',hook:'The lineup is complete. Registrations open in days.',copy:'SOCIAL: [Todos os nomes]\nRegistrations open [DATA].\nEarly Bird: 7-21 Set · Full Pass €185 · Local €175\nLink in bio.\n\nEMAIL: Lineup completo. Data exacta. Preços Tier 1 visíveis. CTA directo.',cta:'Link in bio → forms',img:'Lineup graphic (Canva)',photo:'—',forms:true,subject:'The lineup is complete. Registrations open [DATE].',segment:'Lista 700 + todos os leads',status:'need',notes:'Data final a confirmar. Email comunica preços com transparência.'},
+  {n:19,date:'07 Set 2026',phase:'Phase 3 — Tickets',canal:'both',tipo:'Pré-abertura — 24h aviso',fmt:'STORY + EMAIL',hook:'Registrations open tomorrow. 💙',copy:"SOCIAL: Early Bird abre amanhã.\nFull Pass €185 · Local €175 · 48h apenas.\n\nEMAIL: Reminder urgente. Amanhã abre. Preços Early Bird. CTA.",cta:'LINK sticker',img:'Countdown graphic',photo:'—',forms:true,subject:"Tomorrow. Early Bird opens. Don't miss it.",segment:'Lista completa',status:'need',notes:'Email urgência 24h antes da abertura'},
+  {n:20,date:'08 Set 2026',phase:'Phase 3 — Tickets',canal:'both',tipo:'🎟 EARLY BIRD OPEN',fmt:'POST + REEL + EMAIL',hook:'Early Bird is open. 48 hours only.',copy:"SOCIAL: Early Bird tickets for BMF 2027 are open.\n💙 Full Pass (workshops + parties): €185\n🇵🇹 Local Full Pass (Portugal residents): €175\n⏳ 48 hours only.\nJan 14–17, 2027 · Porto · New venue · Two floors\nLink in bio.\n\nEMAIL: Early Bird aberto. Preços claros. Countdown 48h. CTA urgente.",cta:'Link in bio — 48h only ⏳',img:'Graphic Early Bird (Canva)',photo:'—',forms:true,subject:'🎟 Early Bird is open. 48 hours only.',segment:'Lista completa + todos leads',status:'need',notes:'⚠ Só publicar quando ticketing live. Email imediato.'},
+  {n:21,date:'21 Set 2026',phase:'Phase 3 — Tickets',canal:'both',tipo:'Early Bird fecha amanhã',fmt:'STORY + EMAIL',hook:'Last 24h. Early Bird closes tomorrow.',copy:"SOCIAL: Early Bird fecha amanhã à meia-noite.\nFull Pass: €185 → sobe para €215\nLocal: €175 → sobe para €185\n\nEMAIL: Último aviso. Preço sobe amanhã. CTA.",cta:'LINK sticker',img:'Countdown story',photo:'—',forms:true,subject:"Last chance for Early Bird prices. Tomorrow they're gone.",segment:'Lista completa',status:'need',notes:'Email urgência real'},
+  {n:22,date:'22 Set 2026',phase:'Phase 3 — Tickets',canal:'both',tipo:'Normal Bird Open',fmt:'POST + EMAIL',hook:'Early Bird is closed. Normal Bird is here.',copy:"SOCIAL: Normal Bird prices now live:\n💙 Full Pass: €215\n🎉 Party Pass (nights only): €120\n🇵🇹 Local Full Pass: €185\nJan 14–17 · Porto · Link in bio.\n\nEMAIL: Tier 1 fechou. Tier 2 aberto. Transparência sobre preços.",cta:'Link in bio',img:'Graphic Normal Bird (Canva)',photo:'—',forms:true,subject:"Early Bird is gone. Here's what's next.",segment:'Lista completa',status:'need',notes:'Comunicar transparência — resposta às críticas'},
+  {n:23,date:'30 Nov 2026',phase:'Phase 3 — Tickets',canal:'both',tipo:'Normal Bird fecha',fmt:'STORY + EMAIL',hook:'Normal Bird closes tonight.',copy:"SOCIAL: Normal Bird fecha hoje à meia-noite.\nFull Pass: €215 → sobe para €240\nParty Pass: €120 → sobe para €150\n\nEMAIL: Último aviso Tier 2. CTA urgente.",cta:'LINK sticker',img:'Countdown story',photo:'—',forms:true,subject:'Tonight. Normal Bird prices close at midnight.',segment:'Lista completa',status:'need',notes:'—'},
+  {n:24,date:'01 Dez 2026',phase:'Phase 3 — Tickets',canal:'both',tipo:'Late Bird Open',fmt:'POST + EMAIL',hook:'Last tier. Late Bird is now open.',copy:"SOCIAL: Last price tier for BMF 2027.\n💙 Full Pass: €240\n🎉 Party Pass: €150\n🇵🇹 Local Full Pass: €200\nWhen it's gone, it's gone.\nJan 14–17 · Porto · Link in bio.\n\nEMAIL: Late Bird aberto. Último tier. Urgência máxima.",cta:'Link in bio',img:'Graphic Late Bird (Canva)',photo:'—',forms:true,subject:'Last tier. Late Bird is now open.',segment:'Lista completa',status:'need',notes:'Night passes mencionados como surpresa quando confirmados'},
+  {n:25,date:'10 Jan 2027',phase:'Phase 4 — Countdown',canal:'both',tipo:'Last call tickets',fmt:'POST + EMAIL',hook:'Last tickets. Tonight at midnight.',copy:"SOCIAL: Late Bird closes tonight at midnight.\nAfter this — no more tickets online.\nJan 14–17 · Porto\n\nEMAIL: Final call. Último aviso. CTA.",cta:'Last chance — link in bio',img:'Countdown graphic',photo:'—',forms:true,subject:'Last tickets. Tonight at midnight.',segment:'Lista completa',status:'need',notes:'—'},
+  {n:26,date:'13 Jan 2027',phase:'Phase 4 — Countdown',canal:'email',tipo:'Email pré-festival',fmt:'EMAIL',hook:'See you tomorrow in Porto. 💙',copy:'EMAIL: Informações práticas.\nMorada do venue (centro do Porto).\nHorários de check-in e workshops.\nO que trazer.\nContactos da organização.\nDicas rápidas de Porto.\nSee you on the dancefloor. 💙',cta:'—',img:'—',photo:'—',forms:false,subject:'See you tomorrow. Everything you need for BMF 2027.',segment:'Compradores confirmados',status:'need',notes:'Só para quem comprou bilhete'},
+  {n:27,date:'14 Jan 2027',phase:'Phase 4 — Countdown',canal:'social',tipo:'See you in Porto. 💙',fmt:'POST',hook:'This is it. See you on the dancefloor.',copy:"This is it.\nBlue Monday Festival 2027 starts today.\nSee you on the dancefloor. 💙\nJan 14–17 · Porto",cta:'Tag who you\'re coming with 💙',img:'Hype visual',photo:'—',forms:false,subject:'',segment:'',status:'need',notes:'—'},
+];
+
+const emails = [
+  {n:'1',date:'08 Jul 2026',subject:"We're back. Blue Monday Festival 2027. 💙",obj:'Reactivar lista 700. Anunciar regresso. Recolher leads.',body:'Conta a história do cancelamento 2026 com honestidade.\nNovo venue encontrado. Duas salas. Porto. Jan 14-17.\nLink para o forms de early access.\nTom: vulnerável, honesto, entusiasmante.',cta:'Get early access →',segment:'Lista 700 contactos',status:'need'},
+  {n:'2',date:'15 Jul 2026',subject:'We found the venue. Come see it.',obj:'Revelar venue. Gerar curiosidade e urgência.',body:'Imagem/vídeo do espaço.\nDescrição: tetos altos, dois pisos, acústica, centro do Porto.\nLink forms.\nTom: admiração.',cta:'See the venue →',segment:'Lista 700 + leads forms',status:'need'},
+  {n:'3',date:'29 Jul 2026',subject:"People keep asking us what BMF is. Here's the honest answer.",obj:'Social proof. Community story. Warm leads.',body:'Quotes reais de participantes anteriores (5-6).\nTeaser de lineup a caminho.\nLink forms.\nTom: comunitário, orgulhoso, íntimo.',cta:'Join the list →',segment:'Lista 700 + leads forms',status:'need'},
+  {n:'4',date:'05 Ago 2026',subject:'First name announced. BMF 2027 lineup starts here.',obj:'Anunciar 1º artista. Hype lineup. Converter leads.',body:'Apresentação do primeiro professor/banda.\nFoto + bio curta + o que trazem ao festival.\nReminder: inscrições abrem em setembro.\nLink forms.',cta:'See the first name →',segment:'Lista 700 + leads forms',status:'need'},
+  {n:'5',date:'01 Set 2026',subject:'The lineup is complete. Registrations open [DATE].',obj:'Revelar lineup completo. Countdown inscrições.',body:'Todos os nomes.\nData exacta de abertura.\nPreços claros:\n  Early Bird (7-21 Set): Full €185 / Local €175\n  Normal Bird (22 Set-30 Nov): Full €215 / Party €120 / Local €185\n  Late Bird (1 Dez-10 Jan): Full €240 / Party €150 / Local €200',cta:'Save the date for registrations →',segment:'Lista 700 + todos os leads',status:'need'},
+  {n:'6',date:'08 Set 2026',subject:'🎟 Early Bird is open. 48 hours only.',obj:'Converter leads em compradores. URGÊNCIA MÁXIMA.',body:'Early Bird ABERTO AGORA.\n💙 Full Pass: €185\n🇵🇹 Local Full Pass: €175\n⏳ Fecha em 48 horas.\nLink directo para compra.',cta:'Get Early Bird →',segment:'Lista 700 + todos os leads',status:'need'},
+  {n:'6b',date:'21 Set 2026',subject:"Last chance for Early Bird prices. Tomorrow they're gone.",obj:'Urgência: Early Bird fecha amanhã.',body:'Early Bird fecha AMANHÃ à meia-noite.\nFull Pass: €185 → sobe para €215\nLocal: €175 → sobe para €185\nLink directo.',cta:'Last chance →',segment:'Lista que não comprou ainda',status:'need'},
+  {n:'7',date:'22 Set 2026',subject:"Early Bird is gone. Here's what's next.",obj:'Tier 2 abertura. Transparência sobre preços.',body:'Normal Bird agora disponível:\n  Full Pass: €215\n  Party Pass: €120\n  Local Full Pass: €185\nDisponível até 30 Novembro.',cta:'Get Normal Bird →',segment:'Lista completa',status:'need'},
+  {n:'7b',date:'30 Nov 2026',subject:'Tonight. Normal Bird prices close at midnight.',obj:'Urgência: Normal Bird fecha hoje.',body:'Normal Bird fecha HOJE à meia-noite.\nFull Pass: €215 → sobe para €240\nParty Pass: €120 → sobe para €150',cta:'Last chance →',segment:'Lista que não comprou',status:'need'},
+  {n:'8',date:'01 Dez 2026',subject:'Last tier. Late Bird is now open.',obj:'Tier 3 abertura. Urgência máxima.',body:'Late Bird:\n  Full Pass: €240\n  Party Pass: €150\n  Local Full Pass: €200\nQuando esgota, esgota.',cta:'Get Late Bird →',segment:'Lista completa',status:'need'},
+  {n:'9',date:'10 Jan 2027',subject:'Last tickets. Tonight at midnight.',obj:'Final call. Último email de vendas.',body:'Late Bird fecha HOJE.\nSem mais tickets online após esta data.',cta:'Last chance →',segment:'Lista que não comprou',status:'need'},
+  {n:'10',date:'13 Jan 2027',subject:'See you tomorrow. Everything you need for BMF 2027.',obj:'Email pré-festival. Informações práticas.',body:'Morada do venue.\nHorários.\nO que trazer.\nContactos.\nDicas de Porto.\nSee you on the dancefloor. 💙',cta:'See you there →',segment:'Compradores confirmados',status:'need'},
+];
+
+const passes = [
+  {type:'Full Pass',color:'#DBEAFE',tiers:[
+    {name:'🐣 Early Bird',dates:'07 Set → 21 Set 2026',price:'€185',note:'Tier mais barato. 14 dias apenas.'},
+    {name:'🐦 Normal Bird',dates:'22 Set → 30 Nov 2026',price:'€215',note:'Tier principal.'},
+    {name:'🦅 Late Bird',dates:'01 Dez → 10 Jan 2027',price:'€240',note:"Último tier. 'Quando esgota, esgota.'"},
+  ]},
+  {type:'Party Pass (só festas)',color:'#DCFCE7',tiers:[
+    {name:'🐦 Normal Bird',dates:'22 Set → 30 Nov 2026',price:'€120',note:'Sem workshops.'},
+    {name:'🦅 Late Bird',dates:'01 Dez → 10 Jan 2027',price:'€150',note:'Último tier party pass.'},
+  ]},
+  {type:'Local Full Pass 🇵🇹',color:'#FEF3C7',tiers:[
+    {name:'🐣 Early Bird',dates:'07 Set → 21 Set 2026',price:'€175',note:'Residentes em Portugal.'},
+    {name:'🐦 Normal Bird',dates:'22 Set → 30 Nov 2026',price:'€185',note:'—'},
+    {name:'🦅 Late Bird',dates:'01 Dez → 10 Jan 2027',price:'€200',note:'—'},
+  ]},
+  {type:'Night Pass (sujeito a disponibilidade)',color:'#F3F4F6',tiers:[
+    {name:'Variável',dates:'01 Jan → 17 Jan 2027',price:'A definir',note:'⚠ Pode não haver. Surpresa.'},
+  ]},
+];
+
+const stories = [
+  {date:'25 Jun · 20h00',fotos:'0040 — mascote crowd',sticker:'POLL',texto:'Two floors or one?',opts:'Op1: Two floors — Blues + Lindy separate\nOp2: One floor — keep everyone together',forms:true,status:'sch'},
+  {date:'26 Jun · 20h00',fotos:'8 fotos: 0040/0037/0036/0044/0045/0041/0039/0049',sticker:'LINK slides 4+8',texto:'Get early access →',opts:'Blues vibes (S2-S4) → Lindy vibes (S5-S7) → conclusão (S8)',forms:true,status:'sch'},
+  {date:'30 Jun · 20h00',fotos:'0028 — couple dancing (NEW)',sticker:'POLL',texto:'Your BMF style?',opts:'Op1: 💙 Blues floor till 4am\nOp2: 🌀 Lindy Hop floor all night',forms:true,status:'sch'},
+  {date:'02 Jul · 20h00',fotos:'0032 (band) + 0033 (crowd) — NEW',sticker:'QUESTION slide 1',texto:'If we could bring back one band — which one?',opts:'Resposta aberta. Ler e partilhar as mais interessantes.',forms:true,status:'sch'},
+  {date:'07 Jul · 20h00',fotos:'0017 (wide crowd) + 0030 (dancefloor) — NEW',sticker:'QUIZ slide 1',texto:'How many countries at BMF 2025?',opts:'A:8 · B:14 · C:20 ✅ CORRECTA · D:27',forms:true,status:'sch'},
+  {date:'15 Jul · 20h00',fotos:'A definir',sticker:'POLL',texto:'Morning or afternoon workshops?',opts:'Op1: Morning (9h-13h)\nOp2: Afternoon (14h-18h)',forms:true,status:'idea'},
+  {date:'22 Jul · 20h00',fotos:'A definir',sticker:'QUESTION',texto:"What's the one song that MUST be played at BMF 2027?",opts:'Resposta aberta.',forms:true,status:'idea'},
+  {date:'29 Jul · 20h00',fotos:'A definir',sticker:'POLL',texto:'Porto in January — most excited about?',opts:'Op1: 🎵 The music\nOp2: 🌆 The city',forms:true,status:'idea'},
+];
+
+// ═══════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════
+let activePhase = 'all', activeStatus = 'all', searchQ = '';
+
+function statusBadge(s) {
+  const map = {pub:['s-pub','✅ Publicado'],sch:['s-sch','⏳ Agendado'],prog:['s-prog','🔧 Em preparação'],need:['s-need','❌ Precisa conteúdo'],idea:['s-idea','💡 Ideia']};
+  const [cls,label] = map[s]||['s-idea',s];
+  return `<span class="status ${cls}">${label}</span>`;
+}
+
+function canalBadge(c) {
+  if(c==='both') return '<span class="canal c-both">📋 Social + Email</span>';
+  if(c==='email') return '<span class="canal c-email">🟣 Email</span>';
+  return '<span class="canal c-social">🔵 Social</span>';
+}
+
+function renderTable() {
+  const tbody = document.getElementById('table-body');
+  let html = '';
+  let lastPhase = '';
+  posts.forEach((p,i) => {
+    const phaseMatch = activePhase==='all' || p.phase.includes(activePhase);
+    const statusMatch = activeStatus==='all' || (activeStatus==='Publicado'&&p.status==='pub') || (activeStatus==='Agendado'&&p.status==='sch') || (activeStatus==='Precisa'&&p.status==='need');
+    const searchMatch = !searchQ || JSON.stringify(p).toLowerCase().includes(searchQ.toLowerCase());
+    if(!phaseMatch||!statusMatch||!searchMatch) return;
+    if(p.phase!==lastPhase) {
+      html+=`<tr><td colspan="16" class="phase-header">${p.phase}</td></tr>`;
+      lastPhase=p.phase;
+    }
+    const bg = i%2===0?'even':'';
+    html+=`<tr class="${bg}">
+      <td class="narrow">${p.n}</td>
+      <td class="narrow" style="font-weight:600">${p.date}</td>
+      <td class="narrow">${p.phase.split(' — ')[0]}</td>
+      <td>${canalBadge(p.canal)}</td>
+      <td style="font-weight:500">${p.tipo}</td>
+      <td class="narrow"><span style="background:#F3F4F6;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600">${p.fmt}</span></td>
+      <td style="font-weight:500;color:#1E40AF">${p.hook}</td>
+      <td class="pre" style="font-size:11px;color:#374151;max-width:280px">${p.copy}</td>
+      <td style="font-size:11px">${p.cta}</td>
+      <td style="font-size:11px">${p.img}</td>
+      <td class="narrow" style="font-size:11px;color:#6B21A8">${p.photo}</td>
+      <td class="narrow">${p.forms?'<span class="forms-yes">✅</span>':'—'}</td>
+      <td style="font-size:11px;font-style:italic;color:#6B21A8">${p.subject||'—'}</td>
+      <td style="font-size:11px">${p.segment||'—'}</td>
+      <td>${statusBadge(p.status)}</td>
+      <td style="font-size:11px;color:#6B7280">${p.notes}</td>
+    </tr>`;
+  });
+  if(!html) html=`<tr><td colspan="16" class="empty"><div class="empty-icon">🔍</div>Nenhum resultado encontrado.</td></tr>`;
+  tbody.innerHTML=html;
+  updateStats();
+}
+
+function renderEmails() {
+  const tbody = document.getElementById('email-body');
+  tbody.innerHTML = emails.map((e,i)=>`<tr class="${i%2===0?'even':''}">
+    <td class="narrow" style="font-weight:700;color:#6B21A8">#${e.n}</td>
+    <td class="narrow" style="font-weight:600">${e.date}</td>
+    <td style="font-weight:500;color:#1E40AF">${e.subject}</td>
+    <td style="font-size:11px">${e.obj}</td>
+    <td class="pre" style="font-size:11px">${e.body}</td>
+    <td style="font-size:11px;font-weight:600">${e.cta}</td>
+    <td style="font-size:11px">${e.segment}</td>
+    <td>${statusBadge(e.status)}</td>
+  </tr>`).join('');
+}
+
+function renderPasses() {
+  const el = document.getElementById('passes-content');
+  el.innerHTML = passes.map(p=>`
+    <div class="pass-card">
+      <div class="pass-type" style="border-bottom-color:${p.color}">${p.type}</div>
+      ${p.tiers.map(t=>`<div class="pass-tier">
+        <div>
+          <div class="tier-name">${t.name}</div>
+          <div class="tier-dates">${t.dates}</div>
+          <div style="font-size:11px;color:#6B7280;margin-top:2px">${t.note}</div>
+        </div>
+        <div class="tier-price">${t.price}</div>
+      </div>`).join('')}
+    </div>
+  `).join('');
+}
+
+function renderStories() {
+  const tbody = document.getElementById('stories-body');
+  tbody.innerHTML = stories.map((s,i)=>`<tr class="${i%2===0?'even':''}">
+    <td class="narrow" style="font-weight:600">${s.date}</td>
+    <td style="font-size:11px">${s.fotos}</td>
+    <td><span style="background:#FEF3C7;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600">${s.sticker}</span></td>
+    <td style="font-weight:500;color:#1E40AF">${s.texto}</td>
+    <td class="pre" style="font-size:11px">${s.opts}</td>
+    <td class="narrow">${s.forms?`<a href="${FORMS}" target="_blank" style="color:#1E40AF;font-size:11px">✅ Sim</a>`:'—'}</td>
+    <td>${statusBadge(s.status)}</td>
+  </tr>`).join('');
+}
+
+function updateStats() {
+  const pub=posts.filter(p=>p.status==='pub').length;
+  const sch=posts.filter(p=>p.status==='sch').length;
+  const need=posts.filter(p=>p.status==='need').length;
+  document.getElementById('s-total').textContent=posts.length;
+  document.getElementById('s-pub').textContent=pub;
+  document.getElementById('s-sch').textContent=sch;
+  document.getElementById('s-need').textContent=need;
+  document.getElementById('total-badge').textContent=`${posts.length} publicações`;
+  document.getElementById('pub-badge').textContent=`${pub} publicadas`;
+  document.getElementById('sch-badge').textContent=`${sch} agendadas`;
+}
+
+// FILTERS
+function filterPhase(p,btn) {
+  activePhase=p;
+  document.querySelectorAll('.filters .filter-btn').forEach((b,i)=>{if(i<6)b.classList.remove('active')});
+  btn.classList.add('active');
+  renderTable();
+}
+function filterStatus(s,btn) {
+  activeStatus=s;
+  const btns=[...document.querySelectorAll('.filters .filter-btn')];
+  btns.slice(6,10).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+function filterSearch(q){searchQ=q;renderTable();}
+
+// TABS
+function showTab(tab) {
+  ['calendar','email','passes','stories'].forEach(t=>{
+    document.getElementById(`tab-${t}`).style.display=t===tab?'block':'none';
+  });
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    el.classList.toggle('active',['calendar','email','passes','stories'][i]===tab);
+  });
+  document.getElementById('calendar-filters').style.display=tab==='calendar'?'flex':'none';
+  if(tab==='passes')renderPasses();
+}
+
+// INIT
+renderTable();
+renderEmails();
+renderStories();
+document.getElementById('last-updated').textContent='Última actualização: 26 Jun 2026';
+</script>
+</body>
+</html>
