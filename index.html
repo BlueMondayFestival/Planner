@@ -8,250 +8,359 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:#F0EBE0;color:#1F2937;font-size:13px}
-.hdr{background:#1E40AF;color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.hdr h1{font-size:15px;font-weight:700}.hdr p{font-size:11px;opacity:.7;margin-top:2px}
-.hdr-b{display:flex;gap:6px;flex-wrap:wrap}
-.hb{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:500}
-.tb{background:#fff;border-bottom:2px solid #E5E7EB;display:flex;padding:0 24px;overflow-x:auto}
-.t{padding:10px 16px;font-size:12px;font-weight:500;color:#6B7280;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .15s}
-.t:hover{color:#1E40AF}.t.on{color:#1E40AF;border-bottom-color:#1E40AF;font-weight:600}
-.bar{background:#fff;border-bottom:1px solid #E5E7EB;padding:8px 24px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hdr{background:#1E40AF;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:14px;font-weight:700}.hdr p{font-size:11px;opacity:.7;margin-top:1px}
+.hbx{display:flex;gap:6px;flex-wrap:wrap}
+.hb{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;padding:2px 9px;border-radius:100px;font-size:11px;font-weight:500}
+.tabs{background:#fff;border-bottom:2px solid #E5E7EB;display:flex;padding:0 20px;overflow-x:auto}
+.tab{padding:9px 14px;font-size:12px;font-weight:500;color:#6B7280;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab:hover{color:#1E40AF}.tab.on{color:#1E40AF;border-bottom-color:#1E40AF;font-weight:600}
+.bar{background:#fff;border-bottom:1px solid #E5E7EB;padding:7px 20px;display:flex;gap:5px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .fl{font-size:10px;font-weight:600;color:#9CA3AF;text-transform:uppercase;letter-spacing:.5px;margin-right:2px}
-.fb{padding:4px 10px;border-radius:100px;border:1.5px solid #E5E7EB;background:#fff;color:#374151;font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;font-family:inherit}
+.fb{padding:3px 9px;border-radius:100px;border:1.5px solid #E5E7EB;background:#fff;color:#374151;font-size:11px;font-weight:500;cursor:pointer;font-family:inherit}
 .fb:hover{border-color:#1E40AF;color:#1E40AF}.fb.on{background:#1E40AF;border-color:#1E40AF;color:#fff}
-.sp{width:1px;height:16px;background:#E5E7EB;margin:0 2px}
-.sx{padding:4px 10px;border-radius:8px;border:1.5px solid #E5E7EB;font-size:11px;font-family:inherit;outline:none;min-width:140px}
-.sx:focus{border-color:#1E40AF}
-.wrap{padding:16px 24px}
-.stats{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.stat{background:#fff;border-radius:8px;padding:10px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);min-width:100px}
-.sn{font-size:22px;font-weight:700;color:#1E40AF}.sl{font-size:10px;color:#6B7280;margin-top:1px}
-.tw{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-table{width:100%;border-collapse:collapse}
+.sep{width:1px;height:14px;background:#E5E7EB;margin:0 1px}
+.srch{padding:3px 9px;border-radius:7px;border:1.5px solid #E5E7EB;font-size:11px;font-family:inherit;outline:none;min-width:130px}
+.srch:focus{border-color:#1E40AF}
+.wrap{padding:12px 20px}
+.stats{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.stat{background:#fff;border-radius:7px;padding:8px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.snum{font-size:20px;font-weight:700;color:#1E40AF}.slbl{font-size:10px;color:#6B7280;margin-top:1px}
+.tw{background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+col.c0{width:30px}col.c1{width:90px}col.c2{width:90px}col.c3{width:140px}col.c4{width:70px}col.c5{width:200px}col.c6{width:60px}col.c7{width:100px}
 thead tr{background:#1F2937}
-th{padding:8px 10px;text-align:left;color:#fff;font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
-tbody tr.row{border-bottom:1px solid #F3F4F6;cursor:pointer;transition:background .1s}
+th{padding:7px 8px;text-align:left;color:#fff;font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+tbody tr.row{border-bottom:1px solid #F3F4F6;cursor:pointer}
 tbody tr.row:hover{background:#F9FAFB}
 tbody tr.row.ev{background:#FAFAF9}tbody tr.row.ev:hover{background:#F3F4F6}
-tbody tr.row.exp{background:#EFF6FF!important}
-td{padding:7px 10px;vertical-align:middle;line-height:1.4}
-tr.dr td{padding:0}
-.db{background:#F0F7FF;border-top:1px solid #BFDBFE;border-bottom:2px solid #1E40AF;padding:16px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+tbody tr.row.xp{background:#EFF6FF!important}
+td{padding:6px 8px;vertical-align:middle;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:0}
+td.wrap-ok{white-space:normal;overflow:visible}
+/* EXPAND */
+tr.dr td{padding:0;white-space:normal;overflow:visible;max-width:none}
+.db{background:#F0F7FF;border-top:1px solid #BFDBFE;border-bottom:2px solid #1E40AF;padding:14px 18px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
 .db2{grid-template-columns:1fr 1fr}
-.dl{font-size:10px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.dl{font-size:10px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
 .dv{font-size:12px;color:#1F2937;line-height:1.6;white-space:pre-wrap}
-.st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;white-space:nowrap;cursor:pointer;border:1.5px solid transparent}
+/* COMMENTS */
+.cmt-box{margin-top:12px;border-top:1px solid #BFDBFE;padding-top:12px}
+.cmt-title{font-size:10px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.cmt-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.cmt{background:#fff;border:1px solid #DBEAFE;border-radius:7px;padding:7px 10px}
+.cmt-meta{font-size:10px;color:#6B7280;margin-bottom:2px}
+.cmt-text{font-size:12px;color:#1F2937;line-height:1.5}
+.cmt-empty{font-size:12px;color:#9CA3AF;font-style:italic}
+.cmt-form{display:flex;gap:6px;align-items:flex-start}
+.cmt-name{padding:5px 8px;border:1.5px solid #E5E7EB;border-radius:6px;font-size:11px;font-family:inherit;outline:none;width:110px}
+.cmt-name:focus{border-color:#1E40AF}
+.cmt-input{flex:1;padding:5px 8px;border:1.5px solid #E5E7EB;border-radius:6px;font-size:11px;font-family:inherit;outline:none;resize:none;height:32px}
+.cmt-input:focus{border-color:#1E40AF}
+.cmt-btn{padding:5px 12px;background:#1E40AF;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap}
+.cmt-btn:hover{background:#1a3799}
+/* STATUS */
+.st{display:inline-flex;align-items:center;padding:2px 7px;border-radius:100px;font-size:10px;font-weight:600;white-space:nowrap;cursor:pointer;border:1.5px solid transparent}
 .st:hover{opacity:.8}
-.sp{background:#DCFCE7;color:#166534;border-color:#DCFCE7}
-.ss{background:#DBEAFE;color:#1E40AF;border-color:#DBEAFE}
-.sn2{background:#FEE2D5;color:#991B1B;border-color:#FEE2D5}
-.sg{background:#FEF3C7;color:#92400E;border-color:#FEF3C7}
-.si{background:#F3F4F6;color:#6B7280;border-color:#F3F4F6}
-.dd{position:fixed;background:#fff;border:1.5px solid #E5E7EB;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:200;min-width:160px;padding:4px;display:none}
+.s-pub{background:#DCFCE7;color:#166534;border-color:#DCFCE7}
+.s-sch{background:#DBEAFE;color:#1E40AF;border-color:#DBEAFE}
+.s-need{background:#FEE2D5;color:#991B1B;border-color:#FEE2D5}
+.s-prog{background:#FEF3C7;color:#92400E;border-color:#FEF3C7}
+.s-idea{background:#F3F4F6;color:#6B7280;border-color:#F3F4F6}
+.dd{position:fixed;background:#fff;border:1.5px solid #E5E7EB;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:200;min-width:155px;padding:4px;display:none}
 .dd.open{display:block}
-.do{padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:500}
+.do{padding:6px 10px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:500}
 .do:hover{background:#F3F4F6}
-.cn{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:500}
+/* CANAL */
+.cn{display:inline-flex;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:500}
 .cs{background:#DBEAFE;color:#1E40AF}.ce{background:#F3E8FF;color:#6B21A8}.cb{background:#FEF3C7;color:#92400E}
-tr.ph td{background:#F0EBE0;padding:6px 10px;font-size:10px;font-weight:700;color:#1E40AF;text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid #E5E7EB}
-.xb{width:18px;height:18px;border-radius:4px;background:#E5E7EB;border:none;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;justify-content:center;color:#374151;transition:all .15s;flex-shrink:0}
+/* PHASE ROW */
+tr.ph td{background:#F0EBE0;padding:5px 8px;font-size:10px;font-weight:700;color:#1E40AF;text-transform:uppercase;letter-spacing:.7px;border-bottom:1px solid #E5E7EB;white-space:nowrap;overflow:visible;max-width:none}
+/* EXPAND BTN */
+.xb{width:16px;height:16px;border-radius:3px;background:#E5E7EB;border:none;cursor:pointer;font-size:10px;display:inline-flex;align-items:center;justify-content:center;color:#374151;flex-shrink:0}
 .xb:hover{background:#DBEAFE;color:#1E40AF}.xb.open{background:#1E40AF;color:#fff}
-.ft{display:inline-block;background:#DCFCE7;color:#166534;padding:1px 6px;border-radius:100px;font-size:10px;font-weight:600}
-.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
-.pc{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.pt{font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #F0EBE0}
-.pr{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px solid #F9FAFB}
+.ft{display:inline-block;background:#DCFCE7;color:#166534;padding:1px 5px;border-radius:100px;font-size:10px;font-weight:600}
+/* PASSES */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:14px}
+.pc{background:#fff;border-radius:9px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.pt{font-size:13px;font-weight:700;margin-bottom:8px;padding-bottom:7px;border-bottom:2px solid #F0EBE0}
+.pr{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;border-bottom:1px solid #F9FAFB}
 .pr:last-child{border-bottom:none}
 .pl{font-size:12px;font-weight:500}.pd{font-size:10px;color:#6B7280;margin-top:1px}.pn{font-size:10px;color:#9CA3AF;margin-top:1px}
 .pp{font-size:15px;font-weight:700;color:#1E40AF;white-space:nowrap}
-.tn{background:#FEF3C7;border:1px solid #FCD34D;border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:12px;color:#92400E}
-.tn strong{display:block;margin-bottom:3px;font-size:13px}
-.empty{text-align:center;padding:40px;color:#9CA3AF}
-.lu{font-size:10px;color:#9CA3AF;text-align:right;padding:6px 24px 14px}
-.tr{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.tn{background:#FEF3C7;border:1px solid #FCD34D;border-radius:7px;padding:11px 14px;margin-bottom:12px;font-size:12px;color:#92400E}
+.tn strong{display:block;margin-bottom:2px;font-size:13px}
+.empty{text-align:center;padding:36px;color:#9CA3AF}
+.lu{font-size:10px;color:#9CA3AF;text-align:right;padding:5px 20px 12px}
 </style>
 </head>
 <body>
 <div class="hdr">
   <div><h1>&#128153; Blue Monday Festival 2027 &#8212; Content Planner</h1><p>Instagram &middot; Facebook &middot; Email Brevo &middot; Jun 2026 &#8594; Jan 2027</p></div>
-  <div class="hdr-b"><span class="hb" id="bt">27 publica&#231;&#245;es</span><span class="hb" id="bp" style="background:rgba(22,101,52,.4)">2 publicadas</span><span class="hb" id="bs" style="background:rgba(30,64,175,.4)">6 agendadas</span></div>
+  <div class="hbx"><span class="hb" id="bt">27 pub.</span><span class="hb" id="bp" style="background:rgba(22,101,52,.4)">2 pub.</span><span class="hb" id="bs" style="background:rgba(30,64,175,.4)">6 ag.</span></div>
 </div>
-<div class="tb">
-  <div class="t on" onclick="sT('cal')">&#128197; Master Calendar</div>
-  <div class="t" onclick="sT('email')">&#128163; Email Plan</div>
-  <div class="t" onclick="sT('passes')">&#127999; Passes &amp; Pre&#231;os</div>
-  <div class="t" onclick="sT('stories')">&#128172; Stories</div>
+<div class="tabs">
+  <div class="tab on" onclick="sT('cal')">&#128197; Calendar</div>
+  <div class="tab" onclick="sT('email')">&#128163; Email Plan</div>
+  <div class="tab" onclick="sT('passes')">&#127999; Passes</div>
+  <div class="tab" onclick="sT('stories')">&#128172; Stories</div>
 </div>
 <div class="bar" id="bar-cal">
   <span class="fl">Fase:</span>
   <button class="fb on" onclick="fP('all',this)">Todas</button>
-  <button class="fb" onclick="fP('0',this)">Phase 0</button>
-  <button class="fb" onclick="fP('1',this)">Phase 1</button>
-  <button class="fb" onclick="fP('2',this)">Phase 2</button>
-  <button class="fb" onclick="fP('3',this)">Phase 3</button>
-  <button class="fb" onclick="fP('4',this)">Phase 4</button>
-  <div class="sp"></div>
+  <button class="fb" onclick="fP('0',this)">P0</button>
+  <button class="fb" onclick="fP('1',this)">P1</button>
+  <button class="fb" onclick="fP('2',this)">P2</button>
+  <button class="fb" onclick="fP('3',this)">P3</button>
+  <button class="fb" onclick="fP('4',this)">P4</button>
+  <div class="sep"></div>
   <span class="fl">Status:</span>
   <button class="fb on" onclick="fS('all',this)">Todos</button>
   <button class="fb" onclick="fS('pub',this)">&#9989; Pub</button>
   <button class="fb" onclick="fS('sch',this)">&#9203; Ag.</button>
   <button class="fb" onclick="fS('need',this)">&#10060; Falta</button>
-  <div class="sp"></div>
-  <input class="sx" type="text" placeholder="&#128269; Pesquisar..." oninput="fQ(this.value)">
+  <div class="sep"></div>
+  <input class="srch" type="text" placeholder="&#128269; Pesquisar..." oninput="fQ(this.value)">
 </div>
 <div class="wrap">
-<div class="stats"><div class="stat"><div class="sn" id="st">27</div><div class="sl">Total</div></div><div class="stat"><div class="sn" style="color:#166534" id="sp2">2</div><div class="sl">&#9989; Publicadas</div></div><div class="stat"><div class="sn" style="color:#1E40AF" id="ss">6</div><div class="sl">&#9203; Agendadas</div></div><div class="stat"><div class="sn" style="color:#991B1B" id="sn3">19</div><div class="sl">&#10060; Falta</div></div><div class="stat"><div class="sn" style="color:#6B21A8">12</div><div class="sl">&#128163; Emails</div></div></div>
-<div id="tab-cal"><div class="tw"><table><thead><tr><th style="width:28px"></th><th>DATA</th><th>CANAL</th><th>TIPO</th><th>FMT</th><th>HOOK</th><th>IMAGEM</th><th>FORMS</th><th>STATUS</th></tr></thead><tbody id="mb"></tbody></table></div></div>
-<div id="tab-email" style="display:none"><div class="tw"><table><thead><tr><th style="width:28px"></th><th>#</th><th>DATA</th><th>SUBJECT LINE</th><th>SEGMENTO</th><th>STATUS</th></tr></thead><tbody id="eb"></tbody></table></div></div>
-<div id="tab-passes" style="display:none"><div class="tn"><strong>&#9888;&#65039; Principio de transparencia</strong>Comunicar SEMPRE datas abertura/fecho. Nunca comunicar quantidades. Prec&#807;os visiveis desde Email #5.</div><div class="pg" id="pg"></div></div>
-<div id="tab-stories" style="display:none"><div class="tw"><table><thead><tr><th style="width:28px"></th><th>DATA</th><th>FOTOS</th><th>STICKER</th><th>TEXTO</th><th>FORMS</th><th>STATUS</th></tr></thead><tbody id="sb"></tbody></table></div><div style="background:#DBEAFE;border-radius:8px;padding:12px 16px;font-size:11px;color:#1E40AF;margin-top:12px">&#128279; <strong>Forms:</strong> <a href="https://docs.google.com/forms/d/e/1FAIpQLSdS5RuEDb0fGLYW5Xzb-3g3ANZf8blHlNfeAY3OEivHauEx-Q/viewform" target="_blank" style="color:#1E40AF">Abrir formulario early access</a></div></div>
+<div class="stats">
+  <div class="stat"><div class="snum" id="stt">27</div><div class="slbl">Total</div></div>
+  <div class="stat"><div class="snum" style="color:#166534" id="spu">2</div><div class="slbl">&#9989; Publicadas</div></div>
+  <div class="stat"><div class="snum" style="color:#1E40AF" id="ssc">6</div><div class="slbl">&#9203; Agendadas</div></div>
+  <div class="stat"><div class="snum" style="color:#991B1B" id="sne">19</div><div class="slbl">&#10060; Falta</div></div>
+  <div class="stat"><div class="snum" style="color:#6B21A8">12</div><div class="slbl">&#128163; Emails</div></div>
+</div>
+<div id="tab-cal">
+  <div class="tw">
+    <table>
+      <colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"></colgroup>
+      <thead><tr><th></th><th>DATA</th><th>CANAL</th><th>TIPO</th><th>FMT</th><th>HOOK</th><th>FORMS</th><th>STATUS</th></tr></thead>
+      <tbody id="mb"></tbody>
+    </table>
+  </div>
+</div>
+<div id="tab-email" style="display:none">
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:30px"></th><th style="width:80px">#</th><th style="width:90px">DATA</th><th>SUBJECT LINE</th><th style="width:140px">SEGMENTO</th><th style="width:110px">STATUS</th></tr></thead>
+      <tbody id="eb"></tbody>
+    </table>
+  </div>
+</div>
+<div id="tab-passes" style="display:none">
+  <div class="tn"><strong>&#9888;&#65039; Transparencia</strong>Comunicar SEMPRE datas abertura/fecho. Nunca comunicar quantidades. Prec&#807;os visiveis desde Email #5.</div>
+  <div class="pg" id="pg"></div>
+</div>
+<div id="tab-stories" style="display:none">
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:30px"></th><th style="width:130px">DATA</th><th>FOTOS</th><th style="width:110px">STICKER</th><th>TEXTO</th><th style="width:60px">FORMS</th><th style="width:110px">STATUS</th></tr></thead>
+      <tbody id="sb"></tbody>
+    </table>
+  </div>
+  <div style="background:#DBEAFE;border-radius:7px;padding:10px 14px;font-size:11px;color:#1E40AF;margin-top:10px">
+    &#128279; <strong>Forms:</strong> <a href="https://docs.google.com/forms/d/e/1FAIpQLSdS5RuEDb0fGLYW5Xzb-3g3ANZf8blHlNfeAY3OEivHauEx-Q/viewform" target="_blank" style="color:#1E40AF">Abrir formulario early access</a>
+  </div>
+</div>
 <div class="lu" id="lu">Ultima actualizacao: 26 Jun 2026</div>
 </div>
-<div class="dd" id="dd"><div class="do" onclick="setSt('pub')">&#9989; Publicado</div><div class="do" onclick="setSt('sch')">&#9203; Agendado</div><div class="do" onclick="setSt('prog')">&#128295; Em preparacao</div><div class="do" onclick="setSt('need')">&#10060; Precisa conteudo</div><div class="do" onclick="setSt('idea')">&#128161; Ideia</div></div>
+<div class="dd" id="dd">
+  <div class="do" onclick="setSt('pub')">&#9989; Publicado</div>
+  <div class="do" onclick="setSt('sch')">&#9203; Agendado</div>
+  <div class="do" onclick="setSt('prog')">&#128295; Em preparacao</div>
+  <div class="do" onclick="setSt('need')">&#10060; Precisa conteudo</div>
+  <div class="do" onclick="setSt('idea')">&#128161; Ideia</div>
+</div>
 <script>
 const FM='https://docs.google.com/forms/d/e/1FAIpQLSdS5RuEDb0fGLYW5Xzb-3g3ANZf8blHlNfeAY3OEivHauEx-Q/viewform';
 const PH={'0':'Phase 0 — Comeback','1':'Phase 1 — Hype','2':'Phase 2 — Lineup','3':'Phase 3 — Tickets','4':'Phase 4 — Countdown'};
-const SM={pub:['sp','&#9989; Publicado'],sch:['ss','&#9203; Agendado'],prog:['sg','&#128295; Em prep.'],need:['sn2','&#10060; Falta conteudo'],idea:['si','&#128161; Ideia']};
-let fPv='all',fSv='all',fQv='',ex={},cur='cal',dt=null;
+const SM={pub:['s-pub','&#9989; Publicado'],sch:['s-sch','&#9203; Agendado'],prog:['s-prog','&#128295; Em prep.'],need:['s-need','&#10060; Falta'],idea:['s-idea','&#128161; Ideia']};
+let fPv='all',fSv='all',fQv='',xp={},cur='cal',ddt=null;
+
+// Comments stored in memory (visible to all in same session, persist via localStorage)
+const STORE_KEY='bmf_comments_v1';
+let cmts={};
+try{cmts=JSON.parse(localStorage.getItem(STORE_KEY)||'{}')}catch(e){}
+function saveCmts(){try{localStorage.setItem(STORE_KEY,JSON.stringify(cmts))}catch(e){}}
+function addCmt(id,name,text){
+  if(!text.trim())return;
+  if(!cmts[id])cmts[id]=[];
+  cmts[id].push({name:name||'Equipa',text,ts:new Date().toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});
+  saveCmts();
+  renderCmts(id);
+}
+function renderCmts(id){
+  const el=document.getElementById('cmts-'+id);
+  if(!el)return;
+  const list=cmts[id]||[];
+  const nameEl=document.getElementById('cmt-name-'+id);
+  const inputEl=document.getElementById('cmt-input-'+id);
+  el.innerHTML=list.length?list.map(c=>`<div class="cmt"><div class="cmt-meta">${c.name} &middot; ${c.ts}</div><div class="cmt-text">${c.text}</div></div>`).join('')
+    :'<div class="cmt-empty">Sem comentarios ainda. Sê o primeiro!</div>';
+}
+
 const posts=[
-{n:1,d:'17 Jun 2026',ph:'0',c:'s',ti:'Save the Date Reel',f:'REEL',h:"We're back. And so is January.",cp:"We're back. And so is January. &#128153;\n\nBlue Monday Festival 2027\n14-17 January · Porto\n\nNew venue. Two floors. Live blues. Late nights.\n\nEarly access list → link in bio",cta:'Link in bio → forms',im:'SAVE THE DATE.mp4',ph2:'—',fo:false,su:'',se:'',st:'pub',no:'2 reels publicados'},
+{n:1,d:'17 Jun 2026',ph:'0',c:'s',ti:'Save the Date Reel',f:'REEL',h:"We're back. And so is January.",cp:"We're back. And so is January. &#128153;\n\nBlue Monday Festival 2027\n14-17 January · Porto\n\nNew venue. Two floors. Live blues. Late nights.\n\nEarly access list → link in bio",cta:'Link in bio → forms',im:'SAVE THE DATE.mp4',ph2:'—',fo:false,su:'',se:'',st:'pub',no:'2 reels publicados (errado + correcto)'},
 {n:2,d:'20 Jun 2026',ph:'0',c:'s',ti:'#BMFMemories',f:'STORY',h:'This is what Blue Monday feels like.',cp:'Some rooms just have a different energy.\nThis is what Blue Monday feels like.\nJan 14-17 2027 · Porto\n@nuriaaguade',cta:'LINK sticker',im:'0046.jpg',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'pub',no:'1a story serie memories'},
 {n:3,d:'25 Jun 2026',ph:'0',c:'s',ti:'Story Poll — Two floors',f:'STORY',h:'Two floors or one?',cp:'[POLL sticker]\nTwo floors or one?\nOp1: Two floors — Blues + Lindy separate\nOp2: One floor — keep everyone together',cta:'LINK sticker',im:'0040.jpg',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'sch',no:'20h00 · Adicionar POLL + LINK sticker'},
-{n:4,d:'25 Jun 2026',ph:'0',c:'s',ti:'Poll manual (Miguel)',f:'STORY',h:'Are you a Lindy Hop or Blues dancer?',cp:'Quiz 4 opcoes publicado manualmente',cta:'—',im:'0040.jpg',ph2:'—',fo:false,su:'',se:'',st:'pub',no:'Publicado manualmente'},
-{n:5,d:'26 Jun 2026',ph:'0',c:'s',ti:'Follow-up Blues vs Lindy',f:'STORY x8',h:"You voted. Here's what you said",cp:'S1: Resultados poll (0040)\nS2: Blues. Close. Slow. Deep. (0037)\nS3: The floor where time stops. (0036)\nS4: This is Floor 2. (0044) + LINK\nS5: Lindy Hop. Big. Fast. (0045)\nS6: Cannot stand still. (0041)\nS7: Live music. Every night. (0039)\nS8: Thats why two floors. (0049) + LINK',cta:'LINK slides 4 e 8',im:'8 fotos Nuria (0040,0037,0036,0044,0045,0041,0039,0049)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'sch',no:'20h00 · 8 stories. Sem repeticao de fotos.'},
-{n:6,d:'30 Jun 2026',ph:'0',c:'s',ti:'Story Poll — BMF Style',f:'STORY',h:'Your BMF style?',cp:'[POLL sticker]\nYour BMF style?\nOp1: Blues floor till 4am\nOp2: Lindy Hop floor all night',cta:'LINK sticker',im:'0028.jpg — couple dancing (nova)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'sch',no:'20h00 · Foto diferente das anteriores'},
-{n:7,d:'02 Jul 2026',ph:'0',c:'s',ti:'Story Question — banda',f:'STORY x2',h:'Which band should come back?',cp:'S1 (0032): If we could bring back one band — which one? [QUESTION] + LINK\nS2 (0033 crowd): [visual]',cta:'LINK slide 1',im:'0032 + 0033 (novas)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'sch',no:'20h00'},
-{n:8,d:'07 Jul 2026',ph:'0',c:'s',ti:'Story Quiz — paises',f:'STORY x2',h:'How many countries at BMF 2025?',cp:'S1 (0017): How many countries represented at BMF 2025?\nA:8 · B:14 · C:20 CORRECTA · D:27 [QUIZ] + LINK\nS2 (0030): [visual final]',cta:'LINK slide 1',im:'0017 + 0030 (novas)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'sch',no:'20h00 · Resposta: C (20)'},
-{n:9,d:'08 Jul 2026',ph:'0',c:'b',ti:'The Honest Post + Email #1',f:'REEL+EMAIL',h:'We owe you an honest conversation.',cp:'SOCIAL:\nWe owe you an honest conversation.\nIn 2026 we cancelled. Not because we wanted to. Because we could not find a venue.\nThen we found it. Jan 14-17, 2027.\nWe are not back to be okay. We are back to be better.\n\nEMAIL:\nMesmo tom. Conta a historia. CTA forms.',cta:'Drop your city',im:'Footage 2024/2025',ph2:'—',fo:false,su:"We're back. Blue Monday Festival 2027.",se:'Lista 700',st:'need',no:'Reel requer footage. Email simultaneo Brevo.'},
-{n:10,d:'11 Jul 2026',ph:'1',c:'s',ti:'#BMFMemories Story',f:'STORY',h:"Close your eyes. You're already there.",cp:"Close your eyes. You're already there.\nThis is what Blue Monday feels like.\nJan 14-17 2027 · Porto\n@nuriaaguade",cta:'LINK sticker',im:'0020.jpg (nova)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'need',no:'Foto nova'},
-{n:11,d:'15 Jul 2026',ph:'1',c:'b',ti:'Venue Tease + Email #2',f:'REEL+EMAIL',h:"We walked in and didn't say a word for 30 seconds.",cp:"SOCIAL:\nWe walked in and didn't say a word for 30 seconds.\nHigh ceilings. Two floors. Acoustics. Right in the center of Porto.\n\nEMAIL:\nVenue reveal. Fotos/video. CTA forms.",cta:'Tag who you are coming with',im:'Walkthrough video venue',ph2:'—',fo:false,su:'We found the venue. Come see it.',se:'Lista 700 + leads',st:'need',no:'REQUER gravacao do venue.'},
+{n:4,d:'25 Jun 2026',ph:'0',c:'s',ti:'Poll manual',f:'STORY',h:'Are you a Lindy Hop or Blues dancer?',cp:'Quiz 4 opcoes publicado manualmente',cta:'—',im:'0040.jpg',ph2:'—',fo:false,su:'',se:'',st:'pub',no:'Publicado manualmente por Miguel'},
+{n:5,d:'26 Jun 2026',ph:'0',c:'s',ti:'Follow-up Blues vs Lindy',f:'STORY x8',h:"You voted. Here's what you said",cp:'S1: Resultados poll (0040)\nS2: Blues. Close. Slow. Deep. (0037)\nS3: The floor where time stops. (0036)\nS4: This is Floor 2. (0044) + LINK\nS5: Lindy Hop. Big. Fast. (0045)\nS6: Cannot stand still. (0041)\nS7: Live music. Every night. (0039)\nS8: Thats why two floors. (0049) + LINK',cta:'LINK slides 4 e 8',im:'8 fotos Nuria (0040,0037,0036,0044,0045,0041,0039,0049)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'sch',no:'20h00 · 8 stories. Sem repeticao.'},
+{n:6,d:'30 Jun 2026',ph:'0',c:'s',ti:'Story Poll — BMF Style',f:'STORY',h:'Your BMF style?',cp:'[POLL sticker]\nYour BMF style?\nOp1: Blues floor till 4am\nOp2: Lindy Hop floor all night',cta:'LINK sticker',im:'0028.jpg (nova)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'sch',no:'20h00'},
+{n:7,d:'02 Jul 2026',ph:'0',c:'s',ti:'Story Question — banda',f:'STORY x2',h:'Which band should come back?',cp:'S1 (0032): If we could bring back one band — which one? [QUESTION] + LINK\nS2 (0033 crowd): [visual]',cta:'LINK slide 1',im:'0032+0033 (novas)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'sch',no:'20h00'},
+{n:8,d:'07 Jul 2026',ph:'0',c:'s',ti:'Story Quiz — paises',f:'STORY x2',h:'How many countries at BMF 2025?',cp:'S1 (0017): How many countries?\nA:8 · B:14 · C:20 CORRECTA · D:27 [QUIZ] + LINK\nS2 (0030): [visual]',cta:'LINK slide 1',im:'0017+0030 (novas)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'sch',no:'20h00 · Resposta: C'},
+{n:9,d:'08 Jul 2026',ph:'0',c:'b',ti:'The Honest Post + Email #1',f:'REEL+EMAIL',h:'We owe you an honest conversation.',cp:'SOCIAL:\nWe owe you an honest conversation.\nIn 2026 we cancelled. Not because we wanted to.\nThen we found the venue. Jan 14-17, 2027.\nWe are not back to be okay. We are back to be better.\n\nEMAIL: Mesmo tom. Conta a historia. CTA forms.',cta:'Drop your city',im:'Footage 2024/2025',ph2:'—',fo:false,su:"We're back. Blue Monday Festival 2027.",se:'Lista 700',st:'need',no:'Reel requer footage. Email simultaneo Brevo.'},
+{n:10,d:'11 Jul 2026',ph:'1',c:'s',ti:'#BMFMemories Story',f:'STORY',h:"Close your eyes. You're already there.",cp:"Close your eyes. You're already there.\nThis is what Blue Monday feels like.\nJan 14-17 2027 · Porto · @nuriaaguade",cta:'LINK sticker',im:'0020.jpg (nova)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'need',no:'Foto nova'},
+{n:11,d:'15 Jul 2026',ph:'1',c:'b',ti:'Venue Tease + Email #2',f:'REEL+EMAIL',h:"We walked in and didn't say a word for 30 seconds.",cp:"SOCIAL: We walked in and didn't say a word for 30 seconds.\nHigh ceilings. Two floors. Center of Porto.\n\nEMAIL: Venue reveal. Fotos/video. CTA forms.",cta:'Tag who you are coming with',im:'Walkthrough video',ph2:'—',fo:false,su:'We found the venue. Come see it.',se:'Lista 700 + leads',st:'need',no:'REQUER gravacao do venue.'},
 {n:12,d:'18 Jul 2026',ph:'1',c:'s',ti:'#BMFMemories Story',f:'STORY',h:'The band played one more song.',cp:'The band played one more song.\nAnd then one more.\nAnd then one more.\nThis is what Blue Monday feels like.\nJan 14-17 2027 · Porto · @nuriaaguade',cta:'LINK sticker',im:'0035.jpg (nova)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'need',no:'Foto nova'},
-{n:13,d:'22 Jul 2026',ph:'1',c:'s',ti:'Why This Exists',f:'REEL',h:'Nobody comes to Blue Monday just to dance.',cp:"Nobody comes to Blue Monday just to dance.\nThey come because for 4 days, everyone speaks the same language.\nThat's Blue Monday. It's not a festival. It's a reset.\nJan 14-17, 2027 · Porto",cta:'Drop your edition',im:'Footage intima arquivo',ph2:'—',fo:false,su:'',se:'',st:'need',no:'Slow cuts. Musica emocional.'},
+{n:13,d:'22 Jul 2026',ph:'1',c:'s',ti:'Why This Exists',f:'REEL',h:'Nobody comes to Blue Monday just to dance.',cp:"Nobody comes to Blue Monday just to dance.\nThey come because for 4 days, everyone speaks the same language.\nThat's Blue Monday. It's a reset.\nJan 14-17, 2027 · Porto",cta:'Drop your edition',im:'Footage intima',ph2:'—',fo:false,su:'',se:'',st:'need',no:'Slow cuts. Musica emocional.'},
 {n:14,d:'25 Jul 2026',ph:'1',c:'s',ti:'#BMFMemories Story',f:'STORY',h:'Four days. Twenty countries. One dancefloor.',cp:'Four days. Twenty countries. One dancefloor.\nThis is what Blue Monday feels like.\nJan 14-17 2027 · Porto · @nuriaaguade',cta:'LINK sticker',im:'0034.jpg (nova)',ph2:'@nuriaaguade',fo:true,su:'',se:'',st:'need',no:'Foto nova'},
-{n:15,d:'29 Jul 2026',ph:'1',c:'b',ti:'Community Voices + Email #3',f:'CAROUSEL+EMAIL',h:'We asked people what BMF meant to them.',cp:"SOCIAL:\nWe asked people what Blue Monday meant to them.\nWe weren't ready for the answers.\n[Slides com quotes reais]\n\nEMAIL:\nCommunity voices. Quotes. Teaser lineup. CTA forms.",cta:'Your story could be next — DM us',im:'Cards azul/creme (Canva)',ph2:'—',fo:false,su:"People keep asking us what BMF is. Here's the honest answer.",se:'Lista 700 + leads',st:'need',no:'Precisas de 5-6 quotes reais.'},
-{n:16,d:'05 Ago 2026',ph:'2',c:'b',ti:'1o Artista + Email #4',f:'POST+EMAIL',h:'The first name for BMF 2027.',cp:'SOCIAL:\nThe first name for BMF 2027.\n[Nome] · [Uma frase]\nJan 14-17 · Porto · More names coming.\n\nEMAIL:\nFirst artist announcement. Bio curta. Foto. CTA forms.',cta:'Who do you want to see next?',im:'Card azul/laranja BMF (Canva)',ph2:'—',fo:false,su:'First name announced. BMF 2027 lineup starts here.',se:'Lista 700 + leads',st:'need',no:'Precisa nome confirmado. SEM roxo.'},
-{n:17,d:'19 Ago 2026',ph:'2',c:'s',ti:'2o Artista',f:'POST',h:'Name #2 for BMF 2027.',cp:'[Template igual ao 1o artista]\n[Nome] · [Uma frase]\nJan 14-17 · Porto',cta:"Guess who's next?",im:'Card azul/laranja BMF (Canva)',ph2:'—',fo:false,su:'',se:'',st:'need',no:'—'},
-{n:18,d:'01 Set 2026',ph:'3',c:'b',ti:'Lineup completo + Email #5',f:'REEL+EMAIL',h:'The lineup is complete. Registrations open in days.',cp:'SOCIAL:\n[Todos os nomes]\nRegistrations open [DATA].\nEarly Bird: 7-21 Set · Full Pass 185 · Local 175\n\nEMAIL:\nLineup completo. Data exacta. Precos Tier 1 visiveis.',cta:'Link in bio → forms',im:'Lineup graphic (Canva)',ph2:'—',fo:true,su:'The lineup is complete. Registrations open [DATE].',se:'Lista 700 + todos leads',st:'need',no:'Data final a confirmar.'},
-{n:19,d:'07 Set 2026',ph:'3',c:'b',ti:'Pre-abertura 24h',f:'STORY+EMAIL',h:'Registrations open tomorrow.',cp:'SOCIAL:\nEarly Bird abre amanha.\nFull Pass 185 · Local 175 · 48h apenas.\n\nEMAIL:\nReminder urgente. Amanha abre. CTA.',cta:'LINK sticker',im:'Countdown graphic',ph2:'—',fo:true,su:"Tomorrow. Early Bird opens. Don't miss it.",se:'Lista completa',st:'need',no:'Email urgencia 24h antes'},
-{n:20,d:'08 Set 2026',ph:'3',c:'b',ti:'EARLY BIRD OPEN',f:'POST+REEL+EMAIL',h:'Early Bird is open. 48 hours only.',cp:'SOCIAL:\nEarly Bird tickets for BMF 2027 are open.\nFull Pass (workshops + parties): 185\nLocal Full Pass (Portugal residents): 175\n48 hours only.\nJan 14-17, 2027 · Porto · New venue · Two floors\nLink in bio.\n\nEMAIL:\nEarly Bird aberto. Precos claros. Countdown 48h. CTA urgente.',cta:'Link in bio — 48h only',im:'Graphic Early Bird (Canva)',ph2:'—',fo:true,su:'Early Bird is open. 48 hours only.',se:'Lista completa + todos leads',st:'need',no:'So publicar quando ticketing live.'},
-{n:21,d:'21 Set 2026',ph:'3',c:'b',ti:'Early Bird fecha amanha',f:'STORY+EMAIL',h:'Last 24h. Early Bird closes tomorrow.',cp:'SOCIAL:\nEarly Bird fecha amanha a meia-noite.\nFull Pass: 185 → 215\nLocal: 175 → 185\n\nEMAIL:\nUltimo aviso. Preco sobe amanha.',cta:'LINK sticker',im:'Countdown story',ph2:'—',fo:true,su:"Last chance for Early Bird prices. Tomorrow they're gone.",se:'Lista completa',st:'need',no:'Urgencia real'},
-{n:22,d:'22 Set 2026',ph:'3',c:'b',ti:'Normal Bird Open',f:'POST+EMAIL',h:'Early Bird is closed. Normal Bird is here.',cp:'SOCIAL:\nNormal Bird prices now live:\nFull Pass: 215\nParty Pass (nights only): 120\nLocal Full Pass: 185\nJan 14-17 · Porto · Link in bio.\n\nEMAIL:\nTier 1 fechou. Tier 2 aberto. Transparencia.',cta:'Link in bio',im:'Graphic Normal Bird (Canva)',ph2:'—',fo:true,su:"Early Bird is gone. Here's what's next.",se:'Lista completa',st:'need',no:'Resposta as criticas do ano passado'},
-{n:23,d:'30 Nov 2026',ph:'3',c:'b',ti:'Normal Bird fecha',f:'STORY+EMAIL',h:'Normal Bird closes tonight.',cp:'SOCIAL:\nNormal Bird fecha hoje a meia-noite.\nFull Pass: 215 → 240\nParty Pass: 120 → 150\n\nEMAIL:\nUltimo aviso Tier 2.',cta:'LINK sticker',im:'Countdown story',ph2:'—',fo:true,su:'Tonight. Normal Bird prices close at midnight.',se:'Lista completa',st:'need',no:'—'},
-{n:24,d:'01 Dez 2026',ph:'3',c:'b',ti:'Late Bird Open',f:'POST+EMAIL',h:'Last tier. Late Bird is now open.',cp:'SOCIAL:\nLast price tier for BMF 2027.\nFull Pass: 240\nParty Pass: 150\nLocal Full Pass: 200\nWhen its gone, its gone.\nJan 14-17 · Porto · Link in bio.\n\nEMAIL:\nLate Bird aberto. Ultimo tier. Urgencia maxima.',cta:'Link in bio',im:'Graphic Late Bird (Canva)',ph2:'—',fo:true,su:'Last tier. Late Bird is now open.',se:'Lista completa',st:'need',no:'Night passes como surpresa quando confirmados'},
-{n:25,d:'10 Jan 2027',ph:'4',c:'b',ti:'Last call tickets',f:'POST+EMAIL',h:'Last tickets. Tonight at midnight.',cp:'SOCIAL:\nLate Bird closes tonight at midnight.\nAfter this — no more tickets online.\nJan 14-17 · Porto\n\nEMAIL:\nFinal call. Ultimo aviso.',cta:'Last chance — link in bio',im:'Countdown graphic',ph2:'—',fo:true,su:'Last tickets. Tonight at midnight.',se:'Lista completa',st:'need',no:'—'},
-{n:26,d:'13 Jan 2027',ph:'4',c:'e',ti:'Email pre-festival',f:'EMAIL',h:'See you tomorrow in Porto.',cp:'EMAIL:\nInformacoes praticas.\nMorada do venue.\nHorarios de check-in e workshops.\nO que trazer.\nContactos da organizacao.\nDicas rapidas de Porto.\nSee you on the dancefloor.',cta:'—',im:'—',ph2:'—',fo:false,su:'See you tomorrow. Everything you need for BMF 2027.',se:'Compradores confirmados',st:'need',no:'So para quem comprou bilhete'},
+{n:15,d:'29 Jul 2026',ph:'1',c:'b',ti:'Community Voices + Email #3',f:'CAROUSEL+EMAIL',h:'We asked people what BMF meant to them.',cp:"SOCIAL: We asked people what BMF meant to them.\nWe weren't ready for the answers.\n[Slides quotes reais]\n\nEMAIL: Community voices. Teaser lineup. CTA forms.",cta:'Your story could be next',im:'Cards azul/creme (Canva)',ph2:'—',fo:false,su:"People keep asking what BMF is. Here's the honest answer.",se:'Lista 700 + leads',st:'need',no:'Precisas de 5-6 quotes reais.'},
+{n:16,d:'05 Ago 2026',ph:'2',c:'b',ti:'1o Artista + Email #4',f:'POST+EMAIL',h:'The first name for BMF 2027.',cp:'SOCIAL: The first name for BMF 2027.\n[Nome] · [Uma frase]\nJan 14-17 · Porto\n\nEMAIL: First artist. Bio curta. Foto. CTA forms.',cta:'Who do you want to see next?',im:'Card azul/laranja (Canva)',ph2:'—',fo:false,su:'First name announced. BMF 2027 lineup starts here.',se:'Lista 700 + leads',st:'need',no:'Precisa nome confirmado. SEM roxo.'},
+{n:17,d:'19 Ago 2026',ph:'2',c:'s',ti:'2o Artista',f:'POST',h:'Name #2 for BMF 2027.',cp:'[Template igual ao 1o]\n[Nome] · [Frase]\nJan 14-17 · Porto',cta:"Guess who's next?",im:'Card azul/laranja (Canva)',ph2:'—',fo:false,su:'',se:'',st:'need',no:'—'},
+{n:18,d:'01 Set 2026',ph:'3',c:'b',ti:'Lineup completo + Email #5',f:'REEL+EMAIL',h:'The lineup is complete. Registrations open in days.',cp:'SOCIAL: [Todos os nomes]\nRegistrations open [DATA].\nEarly Bird: 7-21 Set · Full 185 · Local 175\n\nEMAIL: Lineup. Data exacta. Precos Tier 1 visiveis.',cta:'Link in bio',im:'Lineup graphic (Canva)',ph2:'—',fo:true,su:'The lineup is complete. Registrations open [DATE].',se:'Lista 700 + todos leads',st:'need',no:'Data final a confirmar.'},
+{n:19,d:'07 Set 2026',ph:'3',c:'b',ti:'Pre-abertura 24h',f:'STORY+EMAIL',h:'Registrations open tomorrow.',cp:'SOCIAL: Early Bird abre amanha.\nFull Pass 185 · Local 175 · 48h apenas.\n\nEMAIL: Reminder urgente. Amanha abre.',cta:'LINK sticker',im:'Countdown graphic',ph2:'—',fo:true,su:"Tomorrow. Early Bird opens. Don't miss it.",se:'Lista completa',st:'need',no:'Email urgencia 24h antes'},
+{n:20,d:'08 Set 2026',ph:'3',c:'b',ti:'EARLY BIRD OPEN',f:'POST+REEL+EMAIL',h:'Early Bird is open. 48 hours only.',cp:'SOCIAL: Early Bird tickets open.\nFull Pass: 185\nLocal Full Pass: 175\n48 hours only. Jan 14-17 · Porto\n\nEMAIL: Aberto. Precos claros. Countdown 48h.',cta:'Link in bio — 48h only',im:'Graphic Early Bird (Canva)',ph2:'—',fo:true,su:'Early Bird is open. 48 hours only.',se:'Lista completa + leads',st:'need',no:'So publicar quando ticketing live.'},
+{n:21,d:'21 Set 2026',ph:'3',c:'b',ti:'Early Bird fecha amanha',f:'STORY+EMAIL',h:'Last 24h. Early Bird closes tomorrow.',cp:'SOCIAL: Early Bird fecha amanha.\nFull Pass: 185 → 215\nLocal: 175 → 185\n\nEMAIL: Ultimo aviso. Preco sobe amanha.',cta:'LINK sticker',im:'Countdown story',ph2:'—',fo:true,su:"Last chance for Early Bird prices. Tomorrow they're gone.",se:'Lista completa',st:'need',no:'Urgencia real'},
+{n:22,d:'22 Set 2026',ph:'3',c:'b',ti:'Normal Bird Open',f:'POST+EMAIL',h:'Early Bird is closed. Normal Bird is here.',cp:'SOCIAL: Normal Bird:\nFull Pass: 215\nParty Pass (nights only): 120\nLocal: 185\n\nEMAIL: Tier 1 fechou. Tier 2 aberto. Transparencia.',cta:'Link in bio',im:'Graphic Normal Bird (Canva)',ph2:'—',fo:true,su:"Early Bird is gone. Here's what's next.",se:'Lista completa',st:'need',no:'Resposta as criticas'},
+{n:23,d:'30 Nov 2026',ph:'3',c:'b',ti:'Normal Bird fecha',f:'STORY+EMAIL',h:'Normal Bird closes tonight.',cp:'SOCIAL: Normal Bird fecha hoje.\nFull: 215→240\nParty: 120→150\n\nEMAIL: Ultimo aviso Tier 2.',cta:'LINK sticker',im:'Countdown story',ph2:'—',fo:true,su:'Tonight. Normal Bird prices close at midnight.',se:'Lista completa',st:'need',no:'—'},
+{n:24,d:'01 Dez 2026',ph:'3',c:'b',ti:'Late Bird Open',f:'POST+EMAIL',h:'Last tier. Late Bird is now open.',cp:'SOCIAL: Last tier.\nFull: 240\nParty: 150\nLocal: 200\nWhen its gone, its gone.\n\nEMAIL: Late Bird aberto. Urgencia maxima.',cta:'Link in bio',im:'Graphic Late Bird (Canva)',ph2:'—',fo:true,su:'Last tier. Late Bird is now open.',se:'Lista completa',st:'need',no:'Night passes como surpresa'},
+{n:25,d:'10 Jan 2027',ph:'4',c:'b',ti:'Last call tickets',f:'POST+EMAIL',h:'Last tickets. Tonight at midnight.',cp:'SOCIAL: Late Bird closes tonight.\nNo more tickets online.\nJan 14-17 · Porto\n\nEMAIL: Final call.',cta:'Last chance',im:'Countdown graphic',ph2:'—',fo:true,su:'Last tickets. Tonight at midnight.',se:'Lista completa',st:'need',no:'—'},
+{n:26,d:'13 Jan 2027',ph:'4',c:'e',ti:'Email pre-festival',f:'EMAIL',h:'See you tomorrow in Porto.',cp:'EMAIL:\nMorada do venue.\nHorarios.\nO que trazer.\nContactos.\nDicas de Porto.\nSee you on the dancefloor.',cta:'—',im:'—',ph2:'—',fo:false,su:'See you tomorrow. Everything you need for BMF 2027.',se:'Compradores confirmados',st:'need',no:'So para compradores'},
 {n:27,d:'14 Jan 2027',ph:'4',c:'s',ti:'See you in Porto.',f:'POST',h:'This is it. See you on the dancefloor.',cp:'This is it.\nBlue Monday Festival 2027 starts today.\nSee you on the dancefloor.\nJan 14-17 · Porto',cta:'Tag who you are coming with',im:'Hype visual',ph2:'—',fo:false,su:'',se:'',st:'need',no:'—'},
 ];
 const emails=[
-{n:'1',d:'08 Jul 2026',su:"We're back. Blue Monday Festival 2027.",ob:'Reactivar lista 700. Anunciar regresso.',bo:"Conta a historia do cancelamento 2026 com honestidade.\nNovo venue. Duas salas. Porto. Jan 14-17.\nLink para o forms.\nTom: vulneravel, honesto, entusiasmante.",cta:'Get early access',se:'Lista 700',st:'need'},
-{n:'2',d:'15 Jul 2026',su:'We found the venue. Come see it.',ob:'Revelar venue. Curiosidade e urgencia.',bo:"Imagem/video do espaco.\nTetos altos, dois pisos, acustica, centro do Porto.\nLink forms.",cta:'See the venue',se:'Lista 700 + leads',st:'need'},
-{n:'3',d:'29 Jul 2026',su:"People keep asking us what BMF is. Here's the honest answer.",ob:'Social proof. Community story.',bo:"Quotes reais de participantes anteriores (5-6).\nTeaser de lineup.\nLink forms.",cta:'Join the list',se:'Lista 700 + leads',st:'need'},
-{n:'4',d:'05 Ago 2026',su:'First name announced. BMF 2027 lineup starts here.',ob:'Anunciar 1o artista.',bo:"Apresentacao do primeiro professor/banda.\nFoto + bio curta.\nReminder: inscricoes em setembro.\nLink forms.",cta:'See the first name',se:'Lista 700 + leads',st:'need'},
-{n:'5',d:'01 Set 2026',su:'The lineup is complete. Registrations open [DATE].',ob:'Lineup completo. Countdown inscricoes.',bo:"Todos os nomes.\nData exacta de abertura.\nPrecos claros:\n  Early Bird (7-21 Set): Full 185 / Local 175\n  Normal Bird (22 Set-30 Nov): Full 215 / Party 120 / Local 185\n  Late Bird (1 Dez-10 Jan): Full 240 / Party 150 / Local 200",cta:'Save the date',se:'Lista 700 + todos leads',st:'need'},
-{n:'6',d:'08 Set 2026',su:'Early Bird is open. 48 hours only.',ob:'Converter leads. URGENCIA MAXIMA.',bo:"Early Bird ABERTO AGORA.\nFull Pass: 185\nLocal Full Pass: 175\nFecha em 48 horas. Sem excecoes.\nLink directo para compra.",cta:'Get Early Bird',se:'Lista 700 + todos leads',st:'need'},
-{n:'6b',d:'21 Set 2026',su:"Last chance for Early Bird prices. Tomorrow they're gone.",ob:'Urgencia: Early Bird fecha amanha.',bo:"Early Bird fecha AMANHA a meia-noite.\nFull Pass: 185 → 215\nLocal: 175 → 185\nLink directo.",cta:'Last chance',se:'Lista que nao comprou',st:'need'},
-{n:'7',d:'22 Set 2026',su:"Early Bird is gone. Here's what's next.",ob:'Normal Bird abertura.',bo:"Normal Bird:\n  Full Pass: 215\n  Party Pass: 120\n  Local Full Pass: 185\nDisponivel ate 30 Novembro.",cta:'Get Normal Bird',se:'Lista completa',st:'need'},
-{n:'7b',d:'30 Nov 2026',su:'Tonight. Normal Bird prices close at midnight.',ob:'Urgencia: Normal Bird fecha hoje.',bo:"Normal Bird fecha HOJE a meia-noite.\nFull Pass: 215 → 240\nParty Pass: 120 → 150",cta:'Last chance',se:'Lista que nao comprou',st:'need'},
-{n:'8',d:'01 Dez 2026',su:'Last tier. Late Bird is now open.',ob:'Late Bird abertura.',bo:"Late Bird:\n  Full Pass: 240\n  Party Pass: 150\n  Local Full Pass: 200\nQuando esgota, esgota.",cta:'Get Late Bird',se:'Lista completa',st:'need'},
-{n:'9',d:'10 Jan 2027',su:'Last tickets. Tonight at midnight.',ob:'Final call.',bo:"Late Bird fecha HOJE.\nSem mais tickets online apos esta data.",cta:'Last chance',se:'Lista que nao comprou',st:'need'},
-{n:'10',d:'13 Jan 2027',su:'See you tomorrow. Everything you need for BMF 2027.',ob:'Email pre-festival.',bo:"Morada: Rua de Passos Manuel 44, Porto.\nHorarios de check-in.\nO que trazer.\nContactos.\nDicas de Porto.\nSee you on the dancefloor.",cta:'See you there',se:'Compradores confirmados',st:'need'},
+{n:'1',d:'08 Jul',su:"We're back. Blue Monday Festival 2027.",ob:'Reactivar lista 700.',bo:"Conta a historia do cancelamento 2026.\nNovo venue. Porto. Jan 14-17.\nLink forms.",cta:'Get early access',se:'Lista 700',st:'need'},
+{n:'2',d:'15 Jul',su:'We found the venue. Come see it.',ob:'Revelar venue.',bo:"Imagem/video.\nTetos altos, dois pisos, centro do Porto.\nLink forms.",cta:'See the venue',se:'Lista 700 + leads',st:'need'},
+{n:'3',d:'29 Jul',su:"People keep asking what BMF is. Here's the honest answer.",ob:'Social proof.',bo:"Quotes reais (5-6).\nTeaser lineup.\nLink forms.",cta:'Join the list',se:'Lista 700 + leads',st:'need'},
+{n:'4',d:'05 Ago',su:'First name announced.',ob:'Anunciar 1o artista.',bo:"Apresentacao.\nFoto + bio curta.\nReminder: inscricoes em setembro.",cta:'See the first name',se:'Lista 700 + leads',st:'need'},
+{n:'5',d:'01 Set',su:'The lineup is complete. Registrations open [DATE].',ob:'Lineup + countdown.',bo:"Todos os nomes.\nData exacta.\nPrecos:\n  Early Bird 7-21 Set: Full 185 / Local 175\n  Normal Bird 22Set-30Nov: Full 215 / Party 120 / Local 185\n  Late Bird 1Dez-10Jan: Full 240 / Party 150 / Local 200",cta:'Save the date',se:'Lista 700 + todos',st:'need'},
+{n:'6',d:'08 Set',su:'Early Bird is open. 48 hours only.',ob:'URGENCIA MAXIMA.',bo:"Early Bird ABERTO.\nFull: 185 · Local: 175\nFecha 48h. Link directo.",cta:'Get Early Bird',se:'Lista 700 + leads',st:'need'},
+{n:'6b',d:'21 Set',su:"Last chance for Early Bird. Tomorrow they're gone.",ob:'Urgencia.',bo:"Fecha AMANHA.\nFull: 185→215 · Local: 175→185",cta:'Last chance',se:'Nao compraram',st:'need'},
+{n:'7',d:'22 Set',su:"Early Bird is gone. Here's what's next.",ob:'Normal Bird.',bo:"Full: 215 · Party: 120 · Local: 185\nAte 30 Nov.",cta:'Get Normal Bird',se:'Lista completa',st:'need'},
+{n:'7b',d:'30 Nov',su:'Tonight. Normal Bird closes at midnight.',ob:'Urgencia.',bo:"Fecha HOJE.\nFull: 215→240 · Party: 120→150",cta:'Last chance',se:'Nao compraram',st:'need'},
+{n:'8',d:'01 Dez',su:'Last tier. Late Bird is now open.',ob:'Late Bird.',bo:"Full: 240 · Party: 150 · Local: 200\nQuando esgota, esgota.",cta:'Get Late Bird',se:'Lista completa',st:'need'},
+{n:'9',d:'10 Jan',su:'Last tickets. Tonight at midnight.',ob:'Final call.',bo:"Late Bird fecha HOJE.\nSem mais tickets online.",cta:'Last chance',se:'Nao compraram',st:'need'},
+{n:'10',d:'13 Jan',su:'See you tomorrow. Everything you need for BMF 2027.',ob:'Pre-festival.',bo:"Morada. Horarios. O que trazer. Contactos. Porto tips.\nSee you on the dancefloor.",cta:'See you there',se:'Compradores',st:'need'},
 ];
 const passes=[
 {type:'Full Pass',col:'#DBEAFE',inc:'Workshops + 4 noites de festas',who:'Todos',tiers:[{n:'Early Bird',d:'07 Set → 21 Set 2026',p:'185',note:'Tier mais barato. 14 dias.'},{n:'Normal Bird',d:'22 Set → 30 Nov 2026',p:'215',note:'Tier principal.'},{n:'Late Bird',d:'01 Dez → 10 Jan 2027',p:'240',note:'Ultimo tier.'}]},
 {type:'Party Pass',col:'#DCFCE7',inc:'Festas a noite (sem workshops)',who:'Todos',tiers:[{n:'Normal Bird',d:'22 Set → 30 Nov 2026',p:'120',note:'Nao inclui workshops.'},{n:'Late Bird',d:'01 Dez → 10 Jan 2027',p:'150',note:'Ultimo tier.'}]},
 {type:'Local Full Pass',col:'#FEF3C7',inc:'Workshops + 4 noites de festas',who:'Residentes em Portugal',tiers:[{n:'Early Bird',d:'07 Set → 21 Set 2026',p:'175',note:'Residentes PT.'},{n:'Normal Bird',d:'22 Set → 30 Nov 2026',p:'185',note:'—'},{n:'Late Bird',d:'01 Dez → 10 Jan 2027',p:'200',note:'—'}]},
-{type:'Night Pass',col:'#F3F4F6',inc:'1 noite especifica',who:'Todos (sujeito a disponibilidade)',tiers:[{n:'Variavel',d:'01 Jan → 17 Jan 2027',p:'A definir',note:'Pode nao haver. Surpresa.'}]},
+{type:'Night Pass',col:'#F3F4F6',inc:'1 noite especifica',who:'Todos (sujeito a disponibilidade)',tiers:[{n:'Variavel',d:'01 Jan → 17 Jan 2027',p:'A definir',note:'Pode nao haver.'}]},
 ];
 const stories=[
-{d:'25 Jun · 20h00',fo:'0040 — mascote crowd',st2:'POLL',tx:'Two floors or one?',op:'Op1: Two floors — Blues + Lindy separate\nOp2: One floor',fm:true,st:'sch'},
-{d:'26 Jun · 20h00',fo:'8 fotos: 0040/0037/0036/0044/0045/0041/0039/0049',st2:'LINK slides 4+8',tx:'Get early access',op:'Blues vibes (S2-S4) → Lindy vibes (S5-S7) → conclusao (S8)',fm:true,st:'sch'},
-{d:'30 Jun · 20h00',fo:'0028 — couple dancing (NOVA)',st2:'POLL',tx:'Your BMF style?',op:'Op1: Blues floor till 4am\nOp2: Lindy Hop floor all night',fm:true,st:'sch'},
-{d:'02 Jul · 20h00',fo:'0032 (band) + 0033 (crowd) — NOVAS',st2:'QUESTION slide 1',tx:'Which band should come back?',op:'Resposta aberta. Ler e partilhar as mais interessantes.',fm:true,st:'sch'},
-{d:'07 Jul · 20h00',fo:'0017 (wide crowd) + 0030 (dancefloor) — NOVAS',st2:'QUIZ slide 1',tx:'How many countries at BMF 2025?',op:'A:8 · B:14 · C:20 CORRECTA · D:27',fm:true,st:'sch'},
-{d:'15 Jul · 20h00',fo:'A definir',st2:'POLL',tx:'Morning or afternoon workshops?',op:'Op1: Morning (9h-13h)\nOp2: Afternoon (14h-18h)',fm:true,st:'idea'},
-{d:'22 Jul · 20h00',fo:'A definir',st2:'QUESTION',tx:"What's the one song that MUST be played?",op:'Resposta aberta.',fm:true,st:'idea'},
-{d:'29 Jul · 20h00',fo:'A definir',st2:'POLL',tx:'Porto in January — most excited about?',op:'Op1: Music\nOp2: The city',fm:true,st:'idea'},
+{d:'25 Jun · 20h',fo:'0040 mascote crowd',st2:'POLL',tx:'Two floors or one?',op:'Op1: Two floors\nOp2: One floor',fm:true,st:'sch'},
+{d:'26 Jun · 20h',fo:'8 fotos (0040/0037/0036/0044/0045/0041/0039/0049)',st2:'LINK slides 4+8',tx:'Get early access',op:'Blues (S2-S4) → Lindy (S5-S7) → conclusao (S8)',fm:true,st:'sch'},
+{d:'30 Jun · 20h',fo:'0028 couple dancing (NOVA)',st2:'POLL',tx:'Your BMF style?',op:'Op1: Blues floor till 4am\nOp2: Lindy all night',fm:true,st:'sch'},
+{d:'02 Jul · 20h',fo:'0032 band + 0033 crowd (NOVAS)',st2:'QUESTION slide 1',tx:'Which band should come back?',op:'Resposta aberta.',fm:true,st:'sch'},
+{d:'07 Jul · 20h',fo:'0017 wide crowd + 0030 dancefloor (NOVAS)',st2:'QUIZ slide 1',tx:'How many countries at BMF 2025?',op:'A:8 · B:14 · C:20 CORRECTA · D:27',fm:true,st:'sch'},
+{d:'15 Jul · 20h',fo:'A definir',st2:'POLL',tx:'Morning or afternoon workshops?',op:'Op1: Morning\nOp2: Afternoon',fm:true,st:'idea'},
+{d:'22 Jul · 20h',fo:'A definir',st2:'QUESTION',tx:"What's the one song that MUST be played?",op:'Resposta aberta.',fm:true,st:'idea'},
+{d:'29 Jul · 20h',fo:'A definir',st2:'POLL',tx:'Porto in January — most excited about?',op:'Op1: Music\nOp2: The city',fm:true,st:'idea'},
 ];
-function sb2(s,tbl,i){const[cl,lb]=SM[s]||['si',s];return`<span class="st ${cl}" onclick="oD(event,'${tbl}',${i})">${lb}</span>`;}
+
+function stBadge(s,tbl,i){const[cl,lb]=SM[s]||['s-idea',s];return`<span class="st ${cl}" onclick="oDD(event,'${tbl}',${i})">${lb}</span>`;}
 function cn(c){if(c==='b')return'<span class="cn cb">Social+Email</span>';if(c==='e')return'<span class="cn ce">Email</span>';return'<span class="cn cs">Social</span>';}
-function oD(e,tbl,i){e.stopPropagation();dt={tbl,i};const d=document.getElementById('dd');d.style.left=e.clientX+'px';d.style.top=(e.clientY+8)+'px';d.classList.toggle('open');}
-function setSt(s){if(!dt)return;const{tbl,i}=dt;if(tbl==='p')posts[i].st=s;else if(tbl==='e')emails[i].st=s;else if(tbl==='s')stories[i].st=s;document.getElementById('dd').classList.remove('open');dt=null;render();}
+function oDD(e,tbl,i){e.stopPropagation();ddt={tbl,i};const d=document.getElementById('dd');d.style.left=e.clientX+'px';d.style.top=(e.clientY+8)+'px';d.classList.toggle('open');}
+function setSt(s){if(!ddt)return;const{tbl,i}=ddt;if(tbl==='p')posts[i].st=s;else if(tbl==='e')emails[i].st=s;else if(tbl==='s')stories[i].st=s;document.getElementById('dd').classList.remove('open');ddt=null;if(cur==='cal')render();else if(cur==='email')rE();else if(cur==='stories')rS();}
 document.addEventListener('click',()=>document.getElementById('dd').classList.remove('open'));
+
+function cmtBlock(id){
+  const list=cmts[id]||[];
+  return`<div class="cmt-box">
+    <div class="cmt-title">&#128172; Comentarios da equipa</div>
+    <div class="cmt-list" id="cmts-${id}">${list.length?list.map(c=>`<div class="cmt"><div class="cmt-meta">${c.name} &middot; ${c.ts}</div><div class="cmt-text">${c.text}</div></div>`).join('')
+      :'<div class="cmt-empty">Sem comentarios ainda.</div>'}</div>
+    <div class="cmt-form">
+      <input class="cmt-name" id="cmt-name-${id}" placeholder="O teu nome" value="">
+      <textarea class="cmt-input" id="cmt-input-${id}" placeholder="Deixa um comentario..." rows="1"></textarea>
+      <button class="cmt-btn" onclick="addCmt('${id}',document.getElementById('cmt-name-${id}').value,document.getElementById('cmt-input-${id}').value);document.getElementById('cmt-input-${id}').value=''">Enviar</button>
+    </div>
+  </div>`;
+}
+
 function render(){
   const b=document.getElementById('mb');let h='',lp='',cnt=0;
   posts.forEach((p,i)=>{
     const pm=fPv==='all'||p.ph===fPv,sm=fSv==='all'||p.st===fSv,qm=!fQv||JSON.stringify(p).toLowerCase().includes(fQv);
     if(!pm||!sm||!qm)return;cnt++;
-    if(p.ph!==lp){h+=`<tr class="ph"><td colspan="9">${PH[p.ph]}</td></tr>`;lp=p.ph;}
-    const ev=cnt%2===0?'ev':'',xo=ex['p'+i];
-    h+=`<tr class="row ${ev} ${xo?'exp':''}" onclick="tR('p',${i})">
+    if(p.ph!==lp){h+=`<tr class="ph"><td colspan="8">${PH[p.ph]}</td></tr>`;lp=p.ph;}
+    const ev=cnt%2===0?'ev':'',xo=xp['p'+i],id='p'+i;
+    h+=`<tr class="row ${ev} ${xo?'xp':''}" onclick="tR('p',${i})">
       <td onclick="event.stopPropagation()"><button class="xb ${xo?'open':''}" onclick="tR('p',${i})">${xo?'&#9650;':'&#9660;'}</button></td>
-      <td style="font-weight:600;white-space:nowrap">${p.d}</td>
+      <td style="font-weight:600;font-size:12px">${p.d}</td>
       <td>${cn(p.c)}</td>
-      <td style="font-weight:500">${p.ti}</td>
-      <td><span style="background:#F3F4F6;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600">${p.f}</span></td>
-      <td><span class="tr" style="color:#1E40AF;font-weight:500">${p.h}</span></td>
-      <td><span class="tr" style="color:#6B7280;font-size:11px">${p.im}</span></td>
-      <td>${p.fo?'<span class="ft">&#9989; Sim</span>':'—'}</td>
-      <td onclick="event.stopPropagation()">${sb2(p.st,'p',i)}</td>
+      <td style="font-weight:500;font-size:12px">${p.ti}</td>
+      <td><span style="background:#F3F4F6;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">${p.f}</span></td>
+      <td style="color:#1E40AF;font-weight:500;font-size:12px">${p.h}</td>
+      <td>${p.fo?'<span class="ft">&#9989;</span>':'—'}</td>
+      <td onclick="event.stopPropagation()">${stBadge(p.st,'p',i)}</td>
     </tr>`;
-    if(xo)h+=`<tr class="dr"><td colspan="9"><div class="db">
-      <div><div class="dl">Copy</div><div class="dv">${p.cp}</div></div>
-      <div><div class="dl">CTA</div><div class="dv" style="margin-bottom:12px">${p.cta}</div><div class="dl">Fotografo</div><div class="dv" style="margin-bottom:12px;color:#6B21A8">${p.ph2}</div><div class="dl">Notas</div><div class="dv" style="color:#6B7280">${p.no}</div></div>
-      <div>${p.su?`<div class="dl">Subject Email</div><div class="dv" style="margin-bottom:12px;font-style:italic;color:#6B21A8">${p.su}</div>`:''} ${p.se?`<div class="dl">Segmento Email</div><div class="dv" style="margin-bottom:12px">${p.se}</div>`:''}<div class="dl">Imagem</div><div class="dv">${p.im}</div></div>
+    if(xo)h+=`<tr class="dr"><td colspan="8"><div class="db">
+      <div><div class="dl">Copy completo</div><div class="dv">${p.cp}</div></div>
+      <div>
+        <div class="dl">CTA</div><div class="dv" style="margin-bottom:10px">${p.cta}</div>
+        <div class="dl">Imagem / Media</div><div class="dv" style="margin-bottom:10px">${p.im}</div>
+        <div class="dl">Fotografo</div><div class="dv" style="margin-bottom:10px;color:#6B21A8">${p.ph2}</div>
+        <div class="dl">Notas</div><div class="dv" style="color:#6B7280">${p.no}</div>
+      </div>
+      <div>
+        ${p.su?`<div class="dl">Subject Email</div><div class="dv" style="margin-bottom:10px;font-style:italic;color:#6B21A8">${p.su}</div>`:''}
+        ${p.se?`<div class="dl">Segmento</div><div class="dv" style="margin-bottom:10px">${p.se}</div>`:''}
+        ${cmtBlock(id)}
+      </div>
     </div></td></tr>`;
   });
-  if(!h)h='<tr><td colspan="9" class="empty">Nenhum resultado encontrado.</td></tr>';
+  if(!h)h='<tr><td colspan="8" class="empty">Nenhum resultado.</td></tr>';
   b.innerHTML=h;upSt(cnt);
 }
 function rE(){
   const b=document.getElementById('eb');
-  b.innerHTML=emails.map((e,i)=>{const ev=i%2===0?'ev':'',xo=ex['e'+i];
-  return`<tr class="row ${ev} ${xo?'exp':''}" onclick="tR('e',${i})">
+  b.innerHTML=emails.map((e,i)=>{const ev=i%2===0?'ev':'',xo=xp['e'+i],id='e'+i;
+  return`<tr class="row ${ev} ${xo?'xp':''}" onclick="tR('e',${i})">
     <td onclick="event.stopPropagation()"><button class="xb ${xo?'open':''}" onclick="tR('e',${i})">${xo?'&#9650;':'&#9660;'}</button></td>
-    <td style="font-weight:700;color:#6B21A8;white-space:nowrap">#${e.n}</td>
-    <td style="font-weight:600;white-space:nowrap">${e.d}</td>
-    <td style="font-weight:500;color:#1E40AF"><span class="tr" style="max-width:280px">${e.su}</span></td>
+    <td style="font-weight:700;color:#6B21A8">#${e.n}</td>
+    <td style="font-weight:600">${e.d}</td>
+    <td style="color:#1E40AF;font-weight:500">${e.su}</td>
     <td style="font-size:11px;color:#6B7280">${e.se}</td>
-    <td onclick="event.stopPropagation()">${sb2(e.st,'e',i)}</td>
+    <td onclick="event.stopPropagation()">${stBadge(e.st,'e',i)}</td>
   </tr>${xo?`<tr class="dr"><td colspan="6"><div class="db db2">
-    <div><div class="dl">Objectivo</div><div class="dv" style="margin-bottom:12px">${e.ob}</div><div class="dl">Corpo</div><div class="dv">${e.bo}</div></div>
-    <div><div class="dl">CTA</div><div class="dv" style="margin-bottom:12px;font-weight:600">${e.cta}</div><div class="dl">Segmento</div><div class="dv">${e.se}</div></div>
+    <div><div class="dl">Objectivo</div><div class="dv" style="margin-bottom:10px">${e.ob}</div><div class="dl">Corpo</div><div class="dv">${e.bo}</div></div>
+    <div><div class="dl">CTA</div><div class="dv" style="margin-bottom:10px;font-weight:600">${e.cta}</div><div class="dl">Segmento</div><div class="dv" style="margin-bottom:10px">${e.se}</div>${cmtBlock(id)}</div>
   </div></td></tr>`:''}`;}).join('');
 }
 function rS(){
   const b=document.getElementById('sb');
-  b.innerHTML=stories.map((s,i)=>{const ev=i%2===0?'ev':'',xo=ex['s'+i];
-  return`<tr class="row ${ev} ${xo?'exp':''}" onclick="tR('s',${i})">
+  b.innerHTML=stories.map((s,i)=>{const ev=i%2===0?'ev':'',xo=xp['s'+i],id='s'+i;
+  return`<tr class="row ${ev} ${xo?'xp':''}" onclick="tR('s',${i})">
     <td onclick="event.stopPropagation()"><button class="xb ${xo?'open':''}" onclick="tR('s',${i})">${xo?'&#9650;':'&#9660;'}</button></td>
-    <td style="font-weight:600;white-space:nowrap">${s.d}</td>
-    <td style="font-size:11px;color:#6B7280"><span class="tr" style="max-width:160px">${s.fo}</span></td>
-    <td><span style="background:#FEF3C7;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600">${s.st2}</span></td>
-    <td style="font-weight:500;color:#1E40AF"><span class="tr" style="max-width:200px">${s.tx}</span></td>
+    <td style="font-weight:600">${s.d}</td>
+    <td style="font-size:11px;color:#6B7280;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:0">${s.fo}</td>
+    <td><span style="background:#FEF3C7;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">${s.st2}</span></td>
+    <td style="color:#1E40AF;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:0">${s.tx}</td>
     <td>${s.fm?`<a href="${FM}" target="_blank" class="ft" onclick="event.stopPropagation()">&#9989;</a>`:'—'}</td>
-    <td onclick="event.stopPropagation()">${sb2(s.st,'s',i)}</td>
+    <td onclick="event.stopPropagation()">${stBadge(s.st,'s',i)}</td>
   </tr>${xo?`<tr class="dr"><td colspan="7"><div class="db">
     <div><div class="dl">Fotos</div><div class="dv">${s.fo}</div></div>
     <div><div class="dl">Opcoes / Resposta</div><div class="dv">${s.op}</div></div>
-    <div><div class="dl">Sticker</div><div class="dv" style="font-weight:700;font-size:14px">${s.st2}</div></div>
+    <div><div class="dl">Sticker a adicionar</div><div class="dv" style="font-weight:700;font-size:14px;margin-bottom:10px">${s.st2}</div>${cmtBlock(id)}</div>
   </div></td></tr>`:''}`;}).join('');
 }
-function rP(){document.getElementById('pg').innerHTML=passes.map(p=>`<div class="pc"><div class="pt" style="border-bottom-color:${p.col}">${p.type}<span style="font-size:11px;font-weight:400;color:#6B7280;margin-left:8px">${p.who}</span></div><div style="font-size:11px;color:#374151;margin-bottom:10px">&#10003; ${p.inc}</div>${p.tiers.map(t=>`<div class="pr"><div><div class="pl">${t.n}</div><div class="pd">${t.d}</div><div class="pn">${t.note}</div></div><div class="pp">&#8364;${t.p}</div></div>`).join('')}</div>`).join('');}
-function tR(tbl,i){ex[tbl+i]=!ex[tbl+i];if(cur==='cal')render();else if(cur==='email')rE();else if(cur==='stories')rS();}
+function rP(){document.getElementById('pg').innerHTML=passes.map(p=>`<div class="pc"><div class="pt" style="border-bottom-color:${p.col}">${p.type}<span style="font-size:11px;font-weight:400;color:#6B7280;margin-left:8px">${p.who}</span></div><div style="font-size:11px;color:#374151;margin-bottom:8px">&#10003; ${p.inc}</div>${p.tiers.map(t=>`<div class="pr"><div><div class="pl">${t.n}</div><div class="pd">${t.d}</div><div class="pn">${t.note}</div></div><div class="pp">&#8364;${t.p}</div></div>`).join('')}</div>`).join('');}
+function tR(tbl,i){xp[tbl+i]=!xp[tbl+i];if(cur==='cal')render();else if(cur==='email')rE();else if(cur==='stories')rS();}
 function fP(v,btn){fPv=v;document.querySelectorAll('#bar-cal .fb').forEach((b,i)=>{if(i<6)b.classList.remove('on')});btn.classList.add('on');render();}
 function fS(v,btn){fSv=v;[...document.querySelectorAll('#bar-cal .fb')].slice(6,10).forEach(b=>b.classList.remove('on'));btn.classList.add('on');render();}
 function fQ(q){fQv=q.toLowerCase();render();}
 function upSt(vis){
   const pu=posts.filter(p=>p.st==='pub').length,sc=posts.filter(p=>p.st==='sch').length,ne=posts.filter(p=>p.st==='need').length;
-  document.getElementById('st').textContent=vis??posts.length;
-  document.getElementById('sp2').textContent=pu;document.getElementById('ss').textContent=sc;document.getElementById('sn3').textContent=ne;
-  document.getElementById('bt').textContent=posts.length+' publicacoes';
-  document.getElementById('bp').textContent=pu+' publicadas';document.getElementById('bs').textContent=sc+' agendadas';
+  document.getElementById('stt').textContent=vis??posts.length;
+  document.getElementById('spu').textContent=pu;document.getElementById('ssc').textContent=sc;document.getElementById('sne').textContent=ne;
+  document.getElementById('bt').textContent=posts.length+' pub.';
+  document.getElementById('bp').textContent=pu+' pub.';document.getElementById('bs').textContent=sc+' ag.';
 }
 function sT(t){
   cur=t;
   ['cal','email','passes','stories'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'block':'none');
-  document.querySelectorAll('.t').forEach((el,i)=>el.classList.toggle('on',['cal','email','passes','stories'][i]===t));
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('on',['cal','email','passes','stories'][i]===t));
   document.getElementById('bar-cal').style.display=t==='cal'?'flex':'none';
   if(t==='passes')rP();if(t==='email')rE();if(t==='stories')rS();
 }
